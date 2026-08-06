@@ -52,6 +52,27 @@ const NavBar = () => {
     setMenuOpen(!menuOpen);
   };
 
+  const handleDownloadCV = async () => {
+    try {
+      // Trigger a free Formspree notification email
+      await fetch("https://formspree.io/f/xyzkqypq", { // We will instruct the user how to swap this ID
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: "gauravsapkar75@gmail.com",
+          message: "A visitor has downloaded your resume from your portfolio website!",
+          timestamp: new Date().toLocaleString(),
+          browser: navigator.userAgent
+        })
+      });
+    } catch (error) {
+      console.error("Failed to send download notification:", error);
+    }
+  };
+
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-content">
@@ -84,6 +105,16 @@ const NavBar = () => {
           <li onClick={() => scrollToSection('experience')}>Experience</li>
           <li onClick={() => scrollToSection('projects')}>Projects</li>
           <li onClick={() => scrollToSection('contact')}>Contact</li>
+          <li className="cv-btn-container">
+            <a 
+              href="/Gaurav_Sapkar_Resume.pdf" 
+              download="Gaurav_Sapkar_Resume.pdf" 
+              className="nav-cv-btn"
+              onClick={handleDownloadCV}
+            >
+              My CV
+            </a>
+          </li>
         </ul>
       </div>
     </nav>
