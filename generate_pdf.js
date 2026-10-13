@@ -1,221 +1,280 @@
 import PDFDocument from 'pdfkit';
 import fs from 'fs';
 import path from 'path';
+import { RESUME_COMMON_INFO, RESUME_TRACKS } from './src/data/resumes.data.js';
 
-const doc = new PDFDocument({
-  size: 'A4',
-  margins: {
-    top: 40,
-    bottom: 40,
-    left: 45,
-    right: 45
-  }
-});
+/**
+ * Generates an executive, ATS-compliant, single-page resume PDF for a given track.
+ * Employs dynamic coordinate calculation to guarantee zero overlapping text.
+ */
+function generateResume(track, destinationPath) {
+  return new Promise((resolve, reject) => {
+    const doc = new PDFDocument({
+      size: 'A4', // 595.28 x 841.89 pt
+      margins: {
+        top: 30,
+        bottom: 30,
+        left: 40,
+        right: 40,
+      },
+      bufferPages: true,
+      autoFirstPage: true,
+    });
 
-const outputPath = path.resolve('public/Gaurav_Sapkar_Resume.pdf');
-doc.pipe(fs.createWriteStream(outputPath));
+    const writeStream = fs.createWriteStream(destinationPath);
+    doc.pipe(writeStream);
 
-// Helper: Horizontal Line
-const drawLine = () => {
-  doc.moveDown(0.3);
-  doc.strokeColor('#cccccc')
-     .lineWidth(1)
-     .moveTo(45, doc.y)
-     .lineTo(550, doc.y)
-     .stroke();
-  doc.moveDown(0.5);
-};
+    const drawSectionDivider = () => {
+      doc.moveDown(0.12);
+      doc
+        .strokeColor('#cbd5e1')
+        .lineWidth(0.5)
+        .moveTo(40, doc.y)
+        .lineTo(555, doc.y)
+        .stroke();
+      doc.moveDown(0.22);
+    };
 
-// Header
-doc.fillColor('#000000')
-   .font('Helvetica-Bold')
-   .fontSize(22)
-   .text('Gaurav Prakash Sapkar', { align: 'center' });
+    const drawSectionHeading = (title) => {
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(10.2)
+        .fillColor('#0f172a')
+        .text(title.toUpperCase(), 40, doc.y, { characterSpacing: 0.5 });
+      drawSectionDivider();
+    };
 
-doc.moveDown(0.2);
+    const drawBullet = (text) => {
+      const bY = doc.y;
+      doc
+        .font('Helvetica')
+        .fontSize(8.2)
+        .fillColor('#475569')
+        .text('•', 48, bY);
+      doc
+        .font('Helvetica')
+        .fontSize(8.2)
+        .fillColor('#1e293b')
+        .lineGap(1.1)
+        .text(text, 58, bY, { width: 497 });
+      doc.moveDown(0.07);
+    };
 
-doc.font('Helvetica')
-   .fontSize(9)
-   .fillColor('#333333')
-   .text('+91 9764682109 | gauravsapkar75@gmail.com | linkedin.com/in/gauravsapkarofficial | github.com/gauravsp1555 | Pune, Maharashtra, India', { align: 'center' });
+    // -------------------------------------------------------------------------
+    // 1. Header: Name & Contact Information
+    // -------------------------------------------------------------------------
+    doc
+      .fillColor('#0f172a')
+      .font('Helvetica-Bold')
+      .fontSize(18.5)
+      .text(RESUME_COMMON_INFO.name, { align: 'center', characterSpacing: 0.3 });
 
-doc.moveDown(1);
-
-// Section: Professional Summary
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Professional Summary');
-drawLine();
-doc.font('Helvetica').fontSize(9.5).fillColor('#222222').lineGap(2)
-   .text('Python Full Stack Developer and B.Tech Computer Engineering student (2026) skilled in building end-to-end web apps with Python, Django, FastAPI, and REST APIs. Comfortable across backend and front-end delivery (HTML, CSS, JavaScript), Git, and Agile workflows.');
-
-doc.moveDown(1);
-
-// Section: Education
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Education');
-drawLine();
-
-const educations = [
-  {
-    inst: 'J.T. Mahajan College of Engineering & Technology',
-    loc: 'Jalgaon, MH',
-    degree: 'B.Tech in Computer Engineering — CGPA: 7.77',
-    date: '2023 - 2026'
-  },
-  {
-    inst: 'Government Polytechnic, Jalgaon',
-    loc: 'Jalgaon, MH',
-    degree: 'Diploma in Computer Engineering — 73.66%',
-    date: '2021 - 2023'
-  },
-  {
-    inst: 'Kusumtai Madhukarrav Chaudhary School, Faizpur',
-    loc: 'Faizpur, MH',
-    degree: 'SSC (10th Standard) — 84.20%',
-    date: '2017 - 2018'
-  }
-];
-
-educations.forEach(edu => {
-  const startY = doc.y;
-  doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000').text(edu.inst, 45, startY);
-  doc.font('Helvetica').fontSize(9.5).fillColor('#444444').text(edu.loc, 45, startY, { align: 'right', width: 505 });
-  doc.font('Helvetica-Oblique').fontSize(9.5).fillColor('#333333').text(edu.degree, 45, doc.y + 2);
-  doc.font('Helvetica').fontSize(9.5).fillColor('#444444').text(edu.date, 45, doc.y - 11, { align: 'right', width: 505 });
-  doc.moveDown(0.6);
-});
-
-doc.moveDown(0.4);
-
-// Section: Experience
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Experience');
-drawLine();
-
-// Job 1
-let yVal = doc.y;
-doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000').text('Application Trainee Intern – Tech Tech IT Services', 45, yVal);
-doc.font('Helvetica').fontSize(9.5).fillColor('#444444').text('Pune, Maharashtra On-Site | 2026 - Present', 45, yVal, { align: 'right', width: 505 });
-doc.moveDown(0.2);
-const exp1 = [
-  'Supported application development, testing, and debugging in a structured internship program.',
-  'Documented issues and resolutions in structured reports for team review.',
-  'Led task allocation for the Karyah app across Frontend, Backend, and Database teams.',
-  'Coordinated with QA engineers to track milestones and ensure on-time delivery.'
-];
-exp1.forEach(bullet => {
-  doc.font('Helvetica').fontSize(9).fillColor('#222222').text('•  ' + bullet, 55, doc.y, { width: 495 });
-  doc.moveDown(0.15);
-});
-
-doc.moveDown(0.5);
-
-// Job 2
-yVal = doc.y;
-doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000').text('Artificial Intelligence & Machine Learning Intern – SURE Trust (AICTE Approved)', 45, yVal, { width: 350 });
-doc.font('Helvetica').fontSize(9.5).fillColor('#444444').text('Remote | 2024 - 2025', 45, yVal, { align: 'right', width: 505 });
-doc.moveDown(0.2);
-const exp2 = [
-  'Built ML pipelines (Scikit-learn, TensorFlow/Keras, Hugging Face) and automated SQL/EDA/deployment workflows, reducing manual effort by 60% while ensuring operational excellence with dashboards, runbooks, and audit-ready reports.'
-];
-exp2.forEach(bullet => {
-  doc.font('Helvetica').fontSize(9).fillColor('#222222').text('•  ' + bullet, 55, doc.y, { width: 495 });
-  doc.moveDown(0.15);
-});
-
-doc.moveDown(0.8);
-
-// Section: Technical Projects
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Technical Projects');
-drawLine();
-
-const projects = [
-  {
-    title: 'TaskMaster | React, TypeScript, Vite, MUI, WebRTC, Gemini Nano',
-    date: '2026',
-    bullets: [
-      'Built a polished task planner PWA with offline support, priority labels, and dark/light themes.',
-      'Engineered P2P sync via WebRTC with QR pairing and conflict-free merging.',
-      'Integrated AI emoji suggestions using Chrome\'s Gemini Nano LanguageModel API.',
-      'Added task sharing via links/QR codes, speech synthesis, and JSON import/export.'
-    ]
-  },
-  {
-    title: 'AI-Powered Resume Analyzer | Python, FastAPI, Gemini 2.5, PyMuPDF, Matplotlib',
-    date: '2026',
-    bullets: [
-      'Developed backend to parse resumes into structured JSON using Gemini Flash API.',
-      'Designed fuzzy skill-matching engine with curated role sets + Gemini fallback.',
-      'Delivered career advisor suggestions (skill gaps, learning roadmap).',
-      'Generated dynamic skill gap bar charts returned via JSON for frontend use.'
-    ]
-  },
-  {
-    title: 'AI News Anchor | Python, TensorFlow, Hugging Face, FastAPI',
-    date: '2025',
-    bullets: [
-      'Architected personalized AI news anchor with LLM-powered summarization + TTS.',
-      'Fine-tuned transformer models for classification & summarization.',
-      'Deployed full app on Streamlit + Flask with multi-category news pipeline.'
-    ]
-  },
-  {
-    title: 'React + Vite Starter Template | React, Vite, ESLint, SWC/Oxc',
-    date: '2025',
-    bullets: [
-      'Configured minimal React + Vite setup with HMR and ESLint rules.',
-      'Documented integration of TypeScript + type-aware linting for production apps.'
-    ]
-  }
-];
-
-projects.forEach(proj => {
-  const pY = doc.y;
-  doc.font('Helvetica-Bold').fontSize(10).fillColor('#000000').text(proj.title, 45, pY, { width: 440 });
-  doc.font('Helvetica').fontSize(9.5).fillColor('#444444').text(proj.date, 45, pY, { align: 'right', width: 505 });
-  doc.moveDown(0.2);
-  proj.bullets.forEach(bullet => {
-    doc.font('Helvetica').fontSize(9).fillColor('#222222').text('•  ' + bullet, 55, doc.y, { width: 495 });
     doc.moveDown(0.15);
+
+    doc
+      .font('Helvetica')
+      .fontSize(8.4)
+      .fillColor('#334155')
+      .text(
+        `${RESUME_COMMON_INFO.contact.phone}  |  ${RESUME_COMMON_INFO.contact.email}  |  ${RESUME_COMMON_INFO.contact.linkedin}  |  ${RESUME_COMMON_INFO.contact.github}  |  ${RESUME_COMMON_INFO.contact.location}`,
+        { align: 'center' }
+      );
+
+    doc.moveDown(0.35);
+
+    // -------------------------------------------------------------------------
+    // 2. Professional Summary
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Professional Summary');
+    doc
+      .font('Helvetica')
+      .fontSize(8.6)
+      .fillColor('#1e293b')
+      .lineGap(1.2)
+      .text(track.summary, 40, doc.y, { width: 515 });
+
+    doc.moveDown(0.32);
+
+    // -------------------------------------------------------------------------
+    // 3. Education
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Education');
+    RESUME_COMMON_INFO.education.forEach((edu) => {
+      const y1 = doc.y;
+      // Right: Location
+      doc
+        .font('Helvetica')
+        .fontSize(8.5)
+        .fillColor('#475569')
+        .text(edu.location, 420, y1, { width: 135, align: 'right' });
+      const eLoc = doc.y;
+
+      // Left: Institution
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(9)
+        .fillColor('#0f172a')
+        .text(edu.institution, 40, y1, { width: 375 });
+      const eInst = doc.y;
+
+      // Safe coordinate advance
+      doc.y = Math.max(eLoc, eInst) + 0.5;
+
+      const y2 = doc.y;
+      // Right: Period
+      doc
+        .font('Helvetica')
+        .fontSize(8.5)
+        .fillColor('#475569')
+        .text(edu.period, 420, y2, { width: 135, align: 'right' });
+      const ePer = doc.y;
+
+      // Left: Degree
+      doc
+        .font('Helvetica-Oblique')
+        .fontSize(8.5)
+        .fillColor('#334155')
+        .text(edu.degree, 40, y2, { width: 375 });
+      const eDeg = doc.y;
+
+      // Safe coordinate advance
+      doc.y = Math.max(ePer, eDeg);
+      doc.moveDown(0.16);
+    });
+
+    doc.moveDown(0.2);
+
+    // -------------------------------------------------------------------------
+    // 4. Experience
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Experience');
+    RESUME_COMMON_INFO.experience.forEach((exp) => {
+      const y = doc.y;
+      // Right: Location & Period
+      doc
+        .font('Helvetica')
+        .fontSize(8.5)
+        .fillColor('#475569')
+        .text(`${exp.location} | ${exp.period}`, 360, y, { width: 195, align: 'right' });
+      const eMeta = doc.y;
+
+      // Left: Job Title
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(9)
+        .fillColor('#0f172a')
+        .text(exp.title, 40, y, { width: 320 });
+      const eTitle = doc.y;
+
+      // Crucial: Set doc.y below the maximum of both to completely prevent any text overlap
+      doc.y = Math.max(eMeta, eTitle);
+      doc.moveDown(0.1);
+
+      // Bullets
+      exp.bullets.forEach((b) => {
+        drawBullet(b);
+      });
+      doc.moveDown(0.14);
+    });
+
+    doc.moveDown(0.18);
+
+    // -------------------------------------------------------------------------
+    // 5. Technical Projects
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Technical Projects');
+    track.projects.forEach((proj) => {
+      const y = doc.y;
+      // Right: Date
+      doc
+        .font('Helvetica')
+        .fontSize(8.5)
+        .fillColor('#475569')
+        .text(proj.date, 480, y, { width: 75, align: 'right' });
+      const eDate = doc.y;
+
+      // Left: Project Title & Technologies
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(9)
+        .fillColor('#0f172a')
+        .text(proj.title, 40, y, { width: 435 });
+      const eTitle = doc.y;
+
+      // Crucial: Set doc.y below the maximum of both to prevent overlap with bullets
+      doc.y = Math.max(eDate, eTitle);
+      doc.moveDown(0.09);
+
+      proj.bullets.forEach((b) => {
+        drawBullet(b);
+      });
+      doc.moveDown(0.13);
+    });
+
+    doc.moveDown(0.18);
+
+    // -------------------------------------------------------------------------
+    // 6. Technical Skills
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Technical Skills');
+    track.technicalSkills.forEach((skill) => {
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(8.4)
+        .fillColor('#0f172a')
+        .text(skill.cat + ': ', 40, doc.y, { continued: true })
+        .font('Helvetica')
+        .fillColor('#1e293b')
+        .text(skill.val);
+      doc.moveDown(0.1);
+    });
+
+    doc.moveDown(0.18);
+
+    // -------------------------------------------------------------------------
+    // 7. Certifications & Achievements
+    // -------------------------------------------------------------------------
+    drawSectionHeading('Certifications & Achievements');
+    RESUME_COMMON_INFO.certifications.forEach((cert) => {
+      drawBullet(cert);
+    });
+
+    doc.end();
+
+    writeStream.on('finish', () => {
+      console.log(`✓ Generated: ${path.basename(destinationPath)}`);
+      resolve();
+    });
+
+    writeStream.on('error', (err) => {
+      reject(err);
+    });
   });
-  doc.moveDown(0.4);
+}
+
+async function buildAllResumes() {
+  const publicDir = path.resolve('public');
+  const distDir = path.resolve('dist');
+
+  if (!fs.existsSync(publicDir)) {
+    fs.mkdirSync(publicDir, { recursive: true });
+  }
+
+  console.log('Generating polished, ATS-optimized single-page resumes...');
+  for (const track of RESUME_TRACKS) {
+    const dest = path.join(publicDir, track.fileName);
+    await generateResume(track, dest);
+
+    // Also mirror to dist if build directory exists
+    if (fs.existsSync(distDir)) {
+      const distDest = path.join(distDir, track.fileName);
+      fs.copyFileSync(dest, distDest);
+    }
+  }
+  console.log('All resumes generated successfully without overlapping text!');
+}
+
+buildAllResumes().catch((err) => {
+  console.error('Error generating resumes:', err);
+  process.exit(1);
 });
-
-doc.moveDown(0.4);
-
-// Section: Technical Skills
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Technical Skills');
-drawLine();
-
-const skills = [
-  { cat: 'Languages', val: 'Python (Advanced), SQL, JavaScript, TypeScript' },
-  { cat: 'Web & Full Stack', val: 'Django, FastAPI, Flask, REST APIs, React, HTML, CSS, Vite, MUI' },
-  { cat: 'ML/DL & AI', val: 'Scikit-learn, TensorFlow, PyTorch, NLP, Hugging Face Transformers, LangChain, RAG, LLMs (Gemini, OpenAI), Prompt Engineering' },
-  { cat: 'Computer Vision', val: 'OpenCV, YOLOv8, Object Detection, OCR' },
-  { cat: 'Data Science & Analytics', val: 'Pandas, NumPy, Matplotlib, Seaborn, EDA, Feature Engineering, Data Preprocessing' },
-  { cat: 'Tools & Platforms', val: 'Git, GitHub, MySQL, Jupyter Notebook, VS Code, Linux/Bash, Agile Workflows' }
-];
-
-skills.forEach(skill => {
-  doc.font('Helvetica-Bold').fontSize(9.5).fillColor('#000000').text(skill.cat + ': ', { continued: true })
-     .font('Helvetica').fillColor('#222222').text(skill.val);
-  doc.moveDown(0.2);
-});
-
-doc.moveDown(0.8);
-
-// Section: Certifications & Achievements
-doc.font('Helvetica-Bold').fontSize(12).fillColor('#000000').text('Certifications & Achievements');
-drawLine();
-
-const certs = [
-  'Python Programming – Google for Education Certifications & HCL GUVI',
-  'Web Developer Certification – Skill India (under Maha-Jyoti, Government of Maharashtra)',
-  'Python Coder & Code Forker Badge – Kaggle.com',
-  'National Level Hackathon Participant – GHR Hack 1.0, Institution\'s Innovation Council (IIC)'
-];
-
-certs.forEach(cert => {
-  doc.font('Helvetica').fontSize(9).fillColor('#222222').text('•  ' + cert, 55, doc.y, { width: 495 });
-  doc.moveDown(0.15);
-});
-
-doc.end();
-console.log('PDF Generated successfully!');

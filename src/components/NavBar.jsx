@@ -1,119 +1,89 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Sun, Moon, Menu, X, FileDown } from 'lucide-react';
+import { useTheme } from '@/hooks/useTheme';
+import { useScroll } from '@/hooks/useScroll';
+import { PORTFOLIO_CONFIG } from '@/config/portfolio.config';
+import { trackCvDownload } from '@/services/analyticsService';
 import './NavBar.css';
 
 const NavBar = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
+  const { isScrolled, scrollToSection, scrollToTop } = useScroll(50);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+  const toggleMenu = () => setMenuOpen((prev) => !prev);
+  const closeMenu = () => setMenuOpen(false);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    // Check local storage for theme preference
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setIsDarkMode(true);
-      document.documentElement.classList.add('dark');
-    } else {
-      // Default to light mode if not set
-      setIsDarkMode(false);
-      document.documentElement.classList.remove('dark');
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-      setIsDarkMode(false);
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-      setIsDarkMode(true);
-    }
+  const handleNavClick = (sectionId) => {
+    scrollToSection(sectionId, closeMenu);
   };
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setMenuOpen(false); // Close mobile menu when a link is clicked
-    }
+  const handleLogoClick = () => {
+    scrollToTop(closeMenu);
   };
 
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-  };
-
-  const handleDownloadCV = async () => {
-    try {
-      // Trigger a free Formspree notification email
-      await fetch("https://formspree.io/f/xyzkqypq", { // We will instruct the user how to swap this ID
-        method: "POST",
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          email: "gauravsapkar75@gmail.com",
-          message: "A visitor has downloaded your resume from your portfolio website!",
-          timestamp: new Date().toLocaleString(),
-          browser: navigator.userAgent
-        })
-      });
-    } catch (error) {
-      console.error("Failed to send download notification:", error);
-    }
+  const handleDownloadCV = () => {
+    trackCvDownload();
+    closeMenu();
   };
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} aria-label="Main Navigation">
       <div className="nav-content">
         <div className="nav-left">
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-            {isDarkMode ? (
-              // Sun icon for switching back to light mode (when dark mode is active)
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
-            ) : (
-              // Moon icon for switching to dark mode (when light mode is active)
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-            )}
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {isDark ? <Sun size={20} className="theme-icon sun" /> : <Moon size={20} className="theme-icon moon" />}
           </button>
-          <div className="nav-logo" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setMenuOpen(false); }}>
-            <span className="logo-text">Gaurav.ai</span>
-          </div>
+
+          <button
+            className="nav-logo"
+            onClick={handleLogoClick}
+            aria-label="Scroll to top"
+            style={{ background: 'none', border: 'none', padding: 0 }}
+          >
+            <span className="logo-text">{PORTFOLIO_CONFIG.profile.brand}</span>
+          </button>
         </div>
 
         <div className="nav-actions">
-          <div className={`hamburger ${menuOpen ? 'active' : ''}`} onClick={toggleMenu}>
-            <span className="bar"></span>
-            <span className="bar"></span>
-            <span className="bar"></span>
-          </div>
+          <button
+            className={`hamburger ${menuOpen ? 'active' : ''}`}
+            onClick={toggleMenu}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
         <ul className={`nav-links ${menuOpen ? 'active' : ''}`}>
-          <li onClick={() => scrollToSection('home')}>Home</li>
-          <li onClick={() => scrollToSection('about')}>About</li>
-          <li onClick={() => scrollToSection('experience')}>Experience</li>
-          <li onClick={() => scrollToSection('projects')}>Projects</li>
-          <li onClick={() => scrollToSection('contact')}>Contact</li>
+          {PORTFOLIO_CONFIG.navLinks.map((link) => (
+            <li key={link.id}>
+              <button
+                type="button"
+                className="nav-link-btn"
+                onClick={() => handleNavClick(link.id)}
+              >
+                {link.label}
+              </button>
+            </li>
+          ))}
+
           <li className="cv-btn-container">
-            <a 
-              href="/Gaurav_Sapkar_Resume.pdf" 
-              download="Gaurav_Sapkar_Resume.pdf" 
+            <button
+              type="button"
               className="nav-cv-btn"
-              onClick={handleDownloadCV}
+              onClick={() => handleNavClick('resume')}
+              aria-label="View and Download Resumes"
             >
-              My CV
-            </a>
+              <FileDown size={16} style={{ marginRight: '6px' }} />
+              Resumes / CV
+            </button>
           </li>
         </ul>
       </div>
