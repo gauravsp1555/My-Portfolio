@@ -30,8 +30,18 @@ const ICON_MAP = {
   FileText,
 };
 
-const RESUME_ACCESS_PASSWORD = 'abcduvxyz3513';
+// Irreversible SHA-256 cryptographic hash of the access password.
+// The plain-text password is NOT stored in the code or the browser bundle.
+const RESUME_ACCESS_HASH = '781ee60e3f85b55ac0e5b389f8273dd8bce6ff0f6019570459a7f9a3feaccefa';
 const STORAGE_KEY = 'targeted_resumes_auth_unlocked';
+
+async function computeHash(text) {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 export default function ResumeHub() {
   const [isUnlocked, setIsUnlocked] = useState(() => {
@@ -54,20 +64,32 @@ export default function ResumeHub() {
   const activeTrack =
     RESUME_TRACKS.find((t) => t.id === activeTrackId) || RESUME_TRACKS[0];
 
-  const handleUnlock = (e) => {
+  const handleUnlock = async (e) => {
     if (e) e.preventDefault();
-    if (passwordInput.trim() === RESUME_ACCESS_PASSWORD) {
-      setIsUnlocked(true);
-      setErrorMsg('');
-      try {
-        sessionStorage.setItem(STORAGE_KEY, 'true');
-      } catch {
-        // ignore storage errors
-      }
-    } else {
-      setErrorMsg('Incorrect password. Please enter the valid access key.');
+    if (!passwordInput.trim()) {
+      setErrorMsg('Please enter the password.');
       setIsShaking(true);
       setTimeout(() => setIsShaking(false), 600);
+      return;
+    }
+
+    try {
+      const inputHash = await computeHash(passwordInput.trim());
+      if (inputHash === RESUME_ACCESS_HASH) {
+        setIsUnlocked(true);
+        setErrorMsg('');
+        try {
+          sessionStorage.setItem(STORAGE_KEY, 'true');
+        } catch {
+          // ignore storage errors
+        }
+      } else {
+        setErrorMsg('Incorrect password. Please enter the valid access key.');
+        setIsShaking(true);
+        setTimeout(() => setIsShaking(false), 600);
+      }
+    } catch {
+      setErrorMsg('Verification error. Please try again.');
     }
   };
 
