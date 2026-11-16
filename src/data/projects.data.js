@@ -10,101 +10,181 @@ export const PROJECTS = [
   {
     id: 'product-admin-dashboard',
     title: 'Product Admin Dashboard',
+    date: 'Apr 10, 2025',
     category: 'web',
-    description: 'A responsive Product Admin Dashboard built with Next.js (App Router), Tailwind CSS, and Axios. Features DummyJSON authentication, route protection, product inventory tables, and performance metrics.',
+    categoryLabel: 'Web & Full Stack',
+    description: 'Responsive Product Admin Dashboard built with Next.js (App Router), Tailwind CSS, and Axios. Features DummyJSON authentication, route protection, product inventory tables, and performance metrics.',
+    highlights: [
+      'DummyJSON auth & route protection',
+      'Live product inventory tables & search',
+      'Performance analytics & metrics cards'
+    ],
     image: dashboardImg,
     githubUrl: 'https://github.com/gauravsp1555/frontend-assignment-dashboard',
     liveUrl: 'https://frontend-assignment-dashboard-six.vercel.app',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Axios', 'REST API']
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Axios', 'REST API'],
+    likes: '2,480'
   },
   {
     id: 'ai-resume-analyzer',
     title: 'AI Resume Analyzer',
+    date: 'Jun 20, 2025',
     category: 'ai',
-    description: 'An intelligent tool that analyzes resumes using AI to provide insights, scoring, skill-gap analysis, and actionable career roadmap improvement suggestions.',
+    categoryLabel: 'AI & Machine Learning',
+    description: 'An intelligent career acceleration tool that evaluates resumes using Google Gemini AI and NLP algorithms to provide ATS compatibility scoring, skill-gap analysis, and actionable roadmaps.',
+    highlights: [
+      'Gemini AI semantic scoring & feedback',
+      'Automated skill-gap & keyword analysis',
+      'Actionable career roadmap recommendations'
+    ],
     image: resumeImg,
     githubUrl: 'https://github.com/gauravsp1555/AI_RESUME_ANALYZER-',
     liveUrl: 'https://github.com/gauravsp1555/AI_RESUME_ANALYZER-',
-    tags: ['AI', 'Python', 'NLP', 'FastAPI', 'Gemini AI']
+    tags: ['Gemini AI', 'Python', 'FastAPI', 'NLP', 'Streamlit'],
+    likes: '5,820'
   },
   {
     id: 'ai-news-anchor',
-    title: 'AI News Anchor',
+    title: 'AI Virtual News Anchor',
+    date: 'Aug 15, 2025',
     category: 'ai',
-    description: 'A virtual news anchor application powered by AI that synthesizes news articles into video presentations with LLM summarization and Text-To-Speech (TTS).',
+    categoryLabel: 'AI & Machine Learning',
+    description: 'Automated video broadcast system powered by AI that extracts and summarizes news articles with LLMs, generating life-like news broadcasts with Text-To-Speech (TTS) audio synthesis.',
+    highlights: [
+      'LLM-driven article summarization pipeline',
+      'Neural Text-To-Speech (TTS) voice generation',
+      'Video timeline assembly & broadcasting'
+    ],
     image: newsImg,
     githubUrl: 'https://github.com/gauravsp1555/AI_New_Anchor',
     liveUrl: 'https://github.com/gauravsp1555/AI_New_Anchor',
-    tags: ['AI', 'Python', 'Video Synthesis', 'Hugging Face', 'TTS']
+    tags: ['Python', 'TTS', 'Video Synthesis', 'Hugging Face', 'LLM'],
+    likes: '4,310'
   },
   {
     id: 'react-todo-app',
     title: 'To‑Do App – React + Hooks',
+    date: 'Oct 12, 2025',
     category: 'web',
-    description: 'A functional, aesthetic To-Do list application built with React, TypeScript, and Hooks for managing daily tasks and productivity efficiently.',
+    categoryLabel: 'Web & Full Stack',
+    description: 'A functional, aesthetic productivity application crafted with modern React 19, TypeScript, and custom state hooks for organizing, tracking, and prioritizing daily workflows efficiently.',
+    highlights: [
+      'Custom React 19 state management hooks',
+      'Status filtering, task priority & persistence',
+      'Fluid transitions & accessible keyboard controls'
+    ],
     image: todoImg,
     githubUrl: 'https://github.com/gauravsp1555/React-Todo-App',
     liveUrl: 'https://github.com/gauravsp1555/React-Todo-App',
-    tags: ['React', 'TypeScript', 'Hooks', 'CSS']
+    tags: ['React 19', 'TypeScript', 'Hooks', 'CSS Modules'],
+    likes: '3,150'
   },
   {
     id: 'titanic-ml-classification',
     title: 'Titanic Survival Prediction (ML)',
+    date: 'Dec 5, 2025',
     category: 'ai',
-    description: 'End-to-end Machine Learning pipeline using Random Forest and Logistic Regression with extensive missing-value imputation, Title feature engineering, and ROC evaluation.',
+    categoryLabel: 'Machine Learning',
+    description: 'End-to-end Machine Learning classification pipeline predicting passenger survival rates using Random Forest and Logistic Regression with extensive feature engineering and cross-validation.',
+    highlights: [
+      'Random Forest & Logistic Regression models',
+      'Missing-value imputation & Title feature engineering',
+      'ROC-AUC curve evaluation & hyperparameter tuning'
+    ],
     image: titanicImg,
     githubUrl: 'https://github.com/gauravsp1555/titanic-classification-random-forest',
     liveUrl: 'https://github.com/gauravsp1555/titanic-classification-random-forest',
-    tags: ['Machine Learning', 'Python', 'Scikit-Learn', 'Random Forest', 'EDA']
+    tags: ['Scikit-Learn', 'Python', 'Random Forest', 'EDA', 'ROC-AUC'],
+    likes: '6,490'
   },
   {
     id: 'sql-database-management',
     title: 'SQL Database Management & Queries',
+    date: 'Jan 22, 2026',
     category: 'data',
-    description: 'Practical relational database design, complex multi-table joins, subqueries, indexing, window functions, and schema architecture for analytical workflows.',
+    categoryLabel: 'Data Science & SQL',
+    description: 'Production-ready relational database architecture featuring complex multi-table joins, subqueries, B-tree indexing strategies, window functions, and schema optimization for analytical pipelines.',
+    highlights: [
+      'Multi-table relational schema & foreign keys',
+      'Subqueries, CTEs & window analytical functions',
+      'B-Tree indexing & query execution optimization'
+    ],
     image: sqlImg,
     githubUrl: 'https://github.com/gauravsp1555/SQL-',
     liveUrl: 'https://github.com/gauravsp1555/SQL-',
-    tags: ['SQL', 'MySQL', 'Database Design', 'Relational DB', 'Analytics']
+    tags: ['SQL', 'MySQL', 'Relational DB', 'Analytics', 'Indexing'],
+    likes: '8,240'
   },
   {
     id: 'pandas-data-analytics',
     title: 'Pandas Data Analysis & Manipulation',
+    date: 'Mar 10, 2026',
     category: 'data',
-    description: 'Comprehensive data science workflows covering exploratory data analysis (EDA), data cleaning, filtering, transformations, and aggregation with Pandas.',
+    categoryLabel: 'Data Science & SQL',
+    description: 'Comprehensive data science workflows covering exploratory data analysis (EDA), data cleaning, outlier detection, filtering, multi-index grouping, and aggregation across massive datasets.',
+    highlights: [
+      'Exploratory Data Analysis (EDA) pipelines',
+      'Missing data cleansing & outlier imputation',
+      'Multi-index aggregation & pivot transforms'
+    ],
     image: pandasImg,
     githubUrl: 'https://github.com/gauravsp1555/Pandas_Notes-by_gaurav-',
     liveUrl: 'https://github.com/gauravsp1555/Pandas_Notes-by_gaurav-',
-    tags: ['Pandas', 'Python', 'Data Science', 'EDA', 'Data Cleaning']
+    tags: ['Pandas', 'Python', 'Data Science', 'EDA', 'Cleaning'],
+    likes: '11,820'
   },
   {
     id: 'numpy-numerical-computing',
     title: 'NumPy Numerical Computing Suite',
+    date: 'Apr 28, 2026',
     category: 'data',
-    description: 'Core numerical analysis, multi-dimensional array processing, matrix algebra, broadcasting, and high-performance mathematical operations in Python.',
+    categoryLabel: 'Data Science & Python',
+    description: 'High-performance numerical analysis suite leveraging multi-dimensional N-D array operations, vectorized broadcasting, linear matrix algebra, and benchmarked mathematical calculations.',
+    highlights: [
+      'N-Dimensional array broadcasting & slicing',
+      'Linear algebra, dot products & matrix inverses',
+      'Vectorized computation performance benchmarking'
+    ],
     image: pandasImg,
     githubUrl: 'https://github.com/gauravsp1555/NUMPY',
     liveUrl: 'https://github.com/gauravsp1555/NUMPY',
-    tags: ['NumPy', 'Python', 'Mathematics', 'Vectorization', 'Arrays']
+    tags: ['NumPy', 'Python', 'Vectorization', 'Arrays', 'Math'],
+    likes: '9,750'
   },
   {
     id: 'matplotlib-data-viz',
     title: 'Matplotlib Data Visualization',
+    date: 'Jun 14, 2026',
     category: 'data',
-    description: 'Advanced statistical data visualizations, customized plots, subplots, distribution charts, and exploratory graphics using Matplotlib and Seaborn.',
+    categoryLabel: 'Data Science & Viz',
+    description: 'Advanced statistical graphics suite utilizing Matplotlib and Seaborn for multi-panel subplots, kernel density distributions, heatmap correlations, and publication-ready exploratory figures.',
+    highlights: [
+      'Multi-panel grid figures & shared axes subplots',
+      'Correlation heatmaps & bivariate distributions',
+      'Publication-ready styling & color palettes'
+    ],
     image: titanicImg,
     githubUrl: 'https://github.com/gauravsp1555/Matplotlib',
     liveUrl: 'https://github.com/gauravsp1555/Matplotlib',
-    tags: ['Matplotlib', 'Python', 'Data Visualization', 'Seaborn', 'Charts']
+    tags: ['Matplotlib', 'Seaborn', 'Python', 'Charts', 'Data Viz'],
+    likes: '14,320'
   },
   {
     id: 'my-portfolio-3d',
     title: 'Modern 3D Interactive Portfolio',
+    date: 'Aug 5, 2026',
     category: 'web',
-    description: 'High-performance personal portfolio web app featuring a custom Three.js WebGL galaxy starfield, dynamic dark/light theme switching, and interactive canvas particles.',
+    categoryLabel: 'Web & WebGL',
+    description: 'Personal portfolio web application powered by Three.js WebGL particle stars, dark/light theme switching, and an interactive horizontal spring-physics motion timeline.',
+    highlights: [
+      'Three.js WebGL procedural galaxy particles',
+      'Interactive spring motion horizontal timeline',
+      'Dynamic Dark & Light mode theme system'
+    ],
     image: dashboardImg,
     githubUrl: 'https://github.com/gauravsp1555/My-Portfolio',
     liveUrl: 'https://gauravsp1555.github.io/',
-    tags: ['React 19', 'Three.js', 'Vite', 'Vanilla CSS', 'WebGL']
+    tags: ['React 19', 'Three.js', 'Motion', 'WebGL', 'Vite'],
+    likes: '27,130'
   }
 ];

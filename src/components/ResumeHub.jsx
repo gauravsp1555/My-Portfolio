@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   FileDown,
   Eye,
+  EyeOff,
   Globe,
   BrainCircuit,
   BarChart3,
@@ -12,6 +13,11 @@ import {
   X,
   Printer,
   Download,
+  Lock,
+  Unlock,
+  KeyRound,
+  ShieldCheck,
+  AlertCircle,
 } from 'lucide-react';
 import { RESUME_TRACKS, RESUME_COMMON_INFO } from '@/data/resumes.data';
 import { trackCvDownload } from '@/services/analyticsService';
@@ -24,14 +30,59 @@ const ICON_MAP = {
   FileText,
 };
 
+const RESUME_ACCESS_PASSWORD = 'abcduvxyz3513';
+const STORAGE_KEY = 'targeted_resumes_auth_unlocked';
+
 export default function ResumeHub() {
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return sessionStorage.getItem(STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [isShaking, setIsShaking] = useState(false);
+
   const [activeTrackId, setActiveTrackId] = useState('web');
   const [previewTrack, setPreviewTrack] = useState(null);
 
   const activeTrack =
     RESUME_TRACKS.find((t) => t.id === activeTrackId) || RESUME_TRACKS[0];
 
-  const handleDownload = (track) => {
+  const handleUnlock = (e) => {
+    if (e) e.preventDefault();
+    if (passwordInput.trim() === RESUME_ACCESS_PASSWORD) {
+      setIsUnlocked(true);
+      setErrorMsg('');
+      try {
+        sessionStorage.setItem(STORAGE_KEY, 'true');
+      } catch {
+        // ignore storage errors
+      }
+    } else {
+      setErrorMsg('Incorrect password. Please enter the valid access key.');
+      setIsShaking(true);
+      setTimeout(() => setIsShaking(false), 600);
+    }
+  };
+
+  const handleLock = () => {
+    setIsUnlocked(false);
+    setPasswordInput('');
+    setErrorMsg('');
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleDownload = () => {
     trackCvDownload();
   };
 
@@ -49,10 +100,108 @@ export default function ResumeHub() {
     }
   };
 
+  // If locked, render the secure password gate
+  if (!isUnlocked) {
+    return (
+      <section className="resume-section" id="resume" aria-label="Protected Targeted Resumes">
+        <div className="resume-header-container">
+          <div className="resume-locked-badge">
+            <Lock size={13} />
+            <span>Password Protected</span>
+          </div>
+          <h2 className="section-header">Targeted Resumes</h2>
+          <p className="resume-subtitle">
+            Tailored ATS-optimized resumes designed for specific engineering domains. Access to this section requires authorization.
+          </p>
+        </div>
+
+        {/* Lock Screen Gate Card */}
+        <div className="resume-lock-card">
+          <div className="resume-lock-glow" aria-hidden="true" />
+
+          <div className="resume-lock-icon-wrap">
+            <div className="resume-lock-icon-circle">
+              <Lock size={32} className="resume-lock-icon" />
+            </div>
+          </div>
+
+          <h3 className="resume-lock-title">Enter Access Password</h3>
+          <p className="resume-lock-desc">
+            To view role-specific engineering CVs, technical skill matrices, and download verified ATS resumes, enter your access password below.
+          </p>
+
+          <form
+            onSubmit={handleUnlock}
+            className={`resume-lock-form ${isShaking ? 'shake-animation' : ''}`}
+          >
+            <div className="resume-password-input-group">
+              <KeyRound size={18} className="resume-input-icon" />
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={passwordInput}
+                onChange={(e) => {
+                  setPasswordInput(e.target.value);
+                  if (errorMsg) setErrorMsg('');
+                }}
+                placeholder="Enter access password..."
+                className="resume-password-input"
+                autoComplete="current-password"
+                autoFocus
+              />
+              <button
+                type="button"
+                className="resume-password-toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                title={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
+
+            {errorMsg && (
+              <div className="resume-lock-error">
+                <AlertCircle size={15} />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <button type="submit" className="resume-unlock-btn">
+              <Unlock size={17} />
+              <span>Unlock Targeted Resumes</span>
+            </button>
+          </form>
+
+          <div className="resume-lock-hint">
+            <ShieldCheck size={14} style={{ color: 'var(--accent-cyan)' }} />
+            <span>Verified recruiter & engineering interviewer access</span>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // If unlocked, render the full resumes showcase
   return (
     <section className="resume-section" id="resume" aria-label="Role-Specific Resumes">
-      {/* Header */}
+      {/* Header with Unlocked status and Re-lock toggle */}
       <div className="resume-header-container">
+        <div className="resume-unlocked-status-row">
+          <span className="resume-unlocked-badge">
+            <ShieldCheck size={14} style={{ color: '#10b981' }} />
+            <span>Confidential Access Granted</span>
+          </span>
+          <button
+            type="button"
+            className="resume-relock-btn"
+            onClick={handleLock}
+            title="Lock Targeted Resumes section"
+          >
+            <Lock size={12} />
+            <span>Lock Section</span>
+          </button>
+        </div>
+
         <h2 className="section-header">Targeted Resumes</h2>
         <p className="resume-subtitle">
           Tailored ATS-optimized resumes designed for specific engineering domains. Select the
