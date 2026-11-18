@@ -86,6 +86,14 @@ const NavBar = () => {
             </button>
           </li>
         </ul>
+
+        {menuOpen && (
+          <div
+            className="nav-backdrop"
+            onClick={closeMenu}
+            aria-hidden="true"
+          />
+        )}
       </div>
     </nav>
   );

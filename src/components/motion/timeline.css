@@ -349,6 +349,19 @@
   gap: 16px;
 }
 
+.timeline-view-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+
 .timeline-pill-group {
   display: inline-flex;
   align-items: center;
@@ -548,26 +561,146 @@
 }
 
 /* Responsive adjustments */
+@media (max-width: 768px) {
+  /* Hide redundant duplicate showcase banner under carousel on mobile */
+  .timeline-active-showcase {
+    display: none !important;
+  }
+}
+
 @media (max-width: 640px) {
-  .timeline-top-bar {
-    padding: 0 16px 14px;
+  .timeline-view-switcher {
+    width: 100%;
+    max-width: 330px;
+    justify-content: center;
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .timeline-pill-btn {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    flex: 1;
     justify-content: center;
   }
-  .timeline-active-showcase {
-    padding: 18px 20px;
+
+  .timeline-main-wrapper {
+    border-radius: 20px;
+    padding: 16px 0 22px;
+    margin-bottom: 16px;
   }
-  .timeline-active-footer {
-    flex-direction: column;
-    align-items: flex-start;
+
+  .timeline-top-bar {
+    padding: 0 14px 12px;
+    justify-content: center;
+    gap: 8px;
   }
-  .timeline-active-actions {
-    width: 100%;
-    justify-content: flex-start;
+
+  .timeline-hint-badge {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    text-align: center;
   }
+
   .portfolio-timeline-card {
-    padding: 14px 14px 16px;
+    border-radius: 18px;
+    padding: 12px 14px 14px !important;
   }
+
+  .portfolio-card-media {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+
+  .portfolio-card-view-btn {
+    padding: 6px 14px;
+    font-size: 0.75rem;
+  }
+
+  .portfolio-card-meta-row {
+    margin-bottom: 6px;
+  }
+
+  .portfolio-card-category-pill {
+    font-size: 0.68rem;
+    padding: 2px 9px;
+  }
+
+  .portfolio-card-date {
+    font-size: 0.72rem;
+  }
+
   .portfolio-card-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem !important;
+    margin: 0 0 6px 0;
+    line-height: 1.25;
+  }
+
+  .portfolio-card-desc {
+    font-size: 0.76rem !important;
+    line-height: 1.45;
+    margin: 0 0 8px 0;
+    -webkit-line-clamp: 2 !important;
+  }
+
+  .portfolio-card-highlights {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .portfolio-card-highlight-item {
+    font-size: 0.7rem;
+    line-height: 1.35;
+    gap: 5px;
+  }
+
+  .portfolio-card-highlight-bullet {
+    font-size: 0.85rem;
+  }
+
+  .portfolio-card-tags {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .portfolio-card-tag {
+    font-size: 0.66rem;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+
+  .portfolio-card-footer {
+    padding-top: 10px;
+  }
+
+  .portfolio-card-source-link,
+  .portfolio-card-live-link {
+    font-size: 0.78rem !important;
+    min-height: 38px;
+  }
+
+  .timeline-bottom-controls {
+    padding: 12px 14px 0;
+    gap: 10px;
+  }
+
+  .timeline-arrow-btn {
+    padding: 8px 14px !important;
+    font-size: 0.82rem;
+    min-height: 40px;
+  }
+
+  .timeline-counter-badge {
+    font-size: 0.82rem;
+    padding: 4px 8px;
+  }
+
+  /* Compact counter on mobile: hide the long title so buttons don't wrap */
+  .counter-title,
+  .counter-sep {
+    display: none !important;
   }
 }

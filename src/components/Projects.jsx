@@ -45,19 +45,7 @@ function Projects() {
         </p>
 
         {/* View Mode Switcher: 3D Motion Carousel vs Grid Showcase */}
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '4px',
-            borderRadius: '9999px',
-            background: 'var(--card-bg)',
-            border: '1px solid var(--card-border)',
-            gap: '6px',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.05)',
-            marginBottom: '8px',
-          }}
-        >
+        <div className="timeline-view-switcher">
           <button
             type="button"
             className={`timeline-pill-btn ${viewMode === 'carousel' ? 'active' : ''}`}
@@ -65,7 +53,7 @@ function Projects() {
             aria-pressed={viewMode === 'carousel'}
           >
             <Sparkles size={16} />
-            <span>3D Interactive Carousel</span>
+            <span>3D Carousel</span>
           </button>
           <button
             type="button"
@@ -134,7 +122,9 @@ function Projects() {
               </button>
 
               <span className="timeline-counter-badge">
-                {activeIndex + 1} / {PROJECTS.length} &bull; {activeProject?.title}
+                <span className="counter-num">{activeIndex + 1} / {PROJECTS.length}</span>
+                <span className="counter-sep"> &bull; </span>
+                <span className="counter-title">{activeProject?.title}</span>
               </span>
 
               <button

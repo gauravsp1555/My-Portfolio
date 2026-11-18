@@ -538,12 +538,140 @@
   font-family: var(--font-sans);
 }
 
+@media (max-width: 768px) {
+  .resume-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .resume-actions-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .btn-resume-download,
+  .btn-resume-preview {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 16px;
+    font-size: 0.92rem;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .resume-card-title {
+    font-size: 1.45rem;
+  }
+
+  .resume-showcase-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .resume-tabs {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .resume-tab-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .resume-lock-card {
+    padding: 28px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .resume-lock-title {
+    font-size: 1.25rem;
+  }
+
+  .resume-lock-desc {
+    font-size: 0.86rem;
+    margin-bottom: 20px;
+  }
+
+  .resume-password-input {
+    font-size: 16px !important;
+    padding: 12px 42px 12px 38px;
+    min-height: 44px;
+  }
+
+  .resume-unlock-btn {
+    padding: 12px 18px;
+    font-size: 0.92rem;
+    min-height: 44px;
+  }
+
+  .resume-modal-overlay {
+    padding: 8px;
+  }
+
+  .resume-modal-container {
+    max-height: 94dvh;
+    border-radius: 16px;
+  }
+
+  .resume-modal-topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .resume-modal-top-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .resume-modal-top-actions .btn-resume-preview,
+  .resume-modal-top-actions .btn-resume-download {
+    width: auto;
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    min-height: 38px;
+  }
+
+  .resume-modal-body {
+    padding: 18px 14px;
+  }
+
+  .doc-name {
+    font-size: 1.45rem;
+  }
+
+  .doc-contact {
+    font-size: 0.78rem;
+  }
+
+  .doc-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .doc-row-meta {
+    white-space: normal;
+    font-size: 0.82rem;
+  }
+}
+
 @media (max-width: 640px) {
   .resume-modal-body {
-    padding: 20px;
+    padding: 18px 14px;
   }
   .resume-showcase-card {
-    padding: 24px;
+    padding: 20px 16px;
   }
 }
 
@@ -812,7 +940,7 @@
   background: rgba(100, 116, 139, 0.08);
   border: 1.5px solid var(--card-border);
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 16px; /* 16px prevents iOS Safari from automatically zooming in */
   font-family: var(--font-sans);
   outline: none;
   transition: all 0.25s ease;

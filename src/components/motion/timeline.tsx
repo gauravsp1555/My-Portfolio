@@ -477,9 +477,11 @@ export function Timeline({
   }, []);
 
   const stageWidth = width || 800;
+  const isMobile = stageWidth < 640;
+  const responsiveHeight = isMobile ? Math.min(height, 620) : height;
   // Fit nicely on desktop, tablet, and mobile screens
-  const cardWidth = Math.min(itemWidth, stageWidth * (stageWidth < 640 ? 0.88 : 0.44));
-  const gap = clamp(cardWidth * 0.16, 36, 68);
+  const cardWidth = Math.min(itemWidth, stageWidth * (isMobile ? 0.90 : 0.44));
+  const gap = clamp(cardWidth * 0.16, 28, 68);
   const geometry: Geometry = {
     step: cardWidth * SIDE_SCALE + gap,
     cardWidth,
@@ -712,7 +714,7 @@ export function Timeline({
         className,
       )}
       style={{
-        height,
+        height: responsiveHeight,
         maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
         WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
       }}
@@ -730,7 +732,7 @@ export function Timeline({
               position={mark.position}
               step={step}
               label={mark.label}
-              fontSize={height * 0.22}
+              fontSize={isMobile ? Math.min(responsiveHeight * 0.12, 60) : responsiveHeight * 0.22}
             />
           ))
         : null}
@@ -754,7 +756,7 @@ export function Timeline({
               scroll={scroll}
               index={i}
               geometry={geometry}
-              height={height}
+              height={responsiveHeight}
             />
           ))}
         </svg>
