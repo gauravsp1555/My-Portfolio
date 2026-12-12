@@ -1,34 +1,27 @@
-import React, { useState } from 'react';
-import { Mail, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  Phone,
+  User,
+} from 'lucide-react';
+import { GitHubIcon, LinkedInIcon } from '@/components/icons/BrandIcons';
 import { CONTACT_CHANNELS } from '@/data/contact.data';
 import { PORTFOLIO_CONFIG } from '@/config/portfolio.config';
-import { sendContactMessage } from '@/services/contactService';
-
-const LinkedInIcon = ({ size = 24, ...props }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width={size}
-    height={size}
-    fill="currentColor"
-    aria-hidden="true"
-    {...props}
-  >
-    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-  </svg>
-);
-
-const GitHubIcon = ({ size = 24, ...props }) => (
-  <svg
-    viewBox="0 0 24 24"
-    width={size}
-    height={size}
-    fill="currentColor"
-    aria-hidden="true"
-    {...props}
-  >
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-  </svg>
-);
+import { sendContactMessage, validateContactPayload } from '@/services/contactService';
+import { useToast } from '@/hooks/useToast';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/motion/card';
+import { Input } from '@/components/motion/input';
+import { CopyButton } from '@/components/motion/copy-button';
+import { SendButton } from '@/components/motion/send-button';
 
 const ICON_MAP = {
   Mail,
@@ -36,212 +29,312 @@ const ICON_MAP = {
   Github: GitHubIcon,
 };
 
-
-function Contact() {
+export default function Contact() {
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     description: '',
   });
+  const [touched, setTouched] = useState({});
+  const [status, setStatus] = useState({ state: 'idle', message: '' });
 
-  const [submissionState, setSubmissionState] = useState({
-    status: 'idle', // 'idle' | 'submitting' | 'success' | 'error'
-    message: '',
-  });
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const nameError =
+    touched.name && formData.name.trim().length < 2
+      ? 'Please enter at least 2 characters.'
+      : undefined;
+  const emailError =
+    touched.email && !emailRegex.test(formData.email.trim())
+      ? 'Please enter a valid email address.'
+      : undefined;
+  const messageError =
+    touched.description && formData.description.trim().length < 5
+      ? 'Please enter a message of at least 5 characters.'
+      : undefined;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSend = async () => {
+    setTouched({ name: true, email: true, description: true });
+    const validation = validateContactPayload(formData);
+    if (!validation.isValid) {
+      setStatus({
+        state: 'error',
+        message: validation.error || 'Please check the required fields.',
+      });
+      showToast({
+        status: 'error',
+        title: 'Check form fields',
+        description: validation.error,
+      });
+      throw new Error(validation.error);
+    }
 
-    setSubmissionState({ status: 'submitting', message: '' });
-
+    setStatus({ state: 'idle', message: '' });
     const result = await sendContactMessage(formData);
 
     if (result.success) {
-      setSubmissionState({
-        status: 'success',
-        message: result.message,
-      });
+      setStatus({ state: 'success', message: result.message });
       setFormData({ name: '', email: '', phone: '', description: '' });
-    } else {
-      setSubmissionState({
-        status: 'error',
-        message: result.message,
+      setTouched({});
+      showToast({
+        status: 'success',
+        title: 'Message sent',
+        description: result.message,
       });
+    } else {
+      setStatus({ state: 'error', message: result.message });
+      showToast({
+        status: 'error',
+        title: 'Unable to send message',
+        description: result.message,
+      });
+      throw new Error(result.message);
     }
   };
 
   return (
-    <section className="contact-section" id="contact" aria-label="Contact Gaurav">
-      <h2 className="section-header">Get In Touch</h2>
-      <div className="contact-container">
-        <div className="contact-info">
-          <p className="contact-subtitle">
-            Interested in working together or want to chat about Python, React, or Machine Learning?
-            Fill out the form or reach out via any of the links below!
-          </p>
+    <section
+      id="contact"
+      aria-label="Contact Gaurav"
+      className="scroll-mt-24"
+    >
+      <div className="border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+          05 / Contact
+        </p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+          Get In Touch
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Interested in collaborating or discussing Full Stack, Python/FastAPI, or Applied AI engineering roles? Reach out directly below.
+        </p>
+      </div>
 
-          <div className="contact-links-grid">
-            {CONTACT_CHANNELS.map((channel) => {
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        {/* Left: Direct Channels with Copy Buttons */}
+        <div className="space-y-4">
+          <Card variant="outlined" size="compact" className="bg-card/65">
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Direct Email
+                </p>
+                <a
+                  href={PORTFOLIO_CONFIG.socials.emailMailto}
+                  className="mt-0.5 block truncate text-sm font-medium text-foreground hover:underline"
+                >
+                  {PORTFOLIO_CONFIG.profile.email}
+                </a>
+              </div>
+              <CopyButton
+                value={PORTFOLIO_CONFIG.profile.email}
+                showLabel
+                onCopy={(val) =>
+                  showToast({
+                    status: 'success',
+                    title: 'Email copied',
+                    description: val,
+                  })
+                }
+              />
+            </CardContent>
+          </Card>
+
+          <Card variant="outlined" size="compact" className="bg-card/65">
+            <CardContent className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Phone
+                </p>
+                <p className="mt-0.5 truncate text-sm font-medium text-foreground tabular-nums">
+                  {PORTFOLIO_CONFIG.profile.phone}
+                </p>
+              </div>
+              <CopyButton
+                value={PORTFOLIO_CONFIG.profile.phone}
+                showLabel
+                onCopy={(val) =>
+                  showToast({
+                    status: 'success',
+                    title: 'Phone copied',
+                    description: val,
+                  })
+                }
+              />
+            </CardContent>
+          </Card>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            {CONTACT_CHANNELS.filter((c) => c.id !== 'email').map((channel) => {
               const IconComponent = ICON_MAP[channel.iconName] || Mail;
-
               return (
                 <a
                   key={channel.id}
                   href={channel.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="contact-item"
-                  aria-label={`Contact via ${channel.name}`}
+                  className="group flex items-center justify-between rounded-2xl border border-border bg-card/65 px-4 py-3.5 transition-colors hover:border-border-strong"
                 >
-                  <IconComponent size={24} />
-                  <span>{channel.name}</span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground">
+                      <IconComponent className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">
+                        {channel.name}
+                      </p>
+                      <p className="truncate font-mono text-xs text-muted-foreground">
+                        {channel.value}
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                    aria-hidden="true"
+                  />
                 </a>
               );
             })}
           </div>
         </div>
 
-        <div className="contact-form-container">
-          {submissionState.status === 'success' && (
-            <div
-              className="form-feedback success"
-              role="alert"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '14px 18px',
-                borderRadius: '8px',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                color: '#10b981',
-                marginBottom: '20px',
-                fontWeight: 500,
-              }}
+        {/* Right: Validated Contact Form (@beui/input + @beui/send-button) */}
+        <Card variant="outlined" className="bg-card/65">
+          <CardHeader>
+            <CardTitle as="h3" className="text-lg">
+              Send a Message
+            </CardTitle>
+            <CardDescription>
+              Messages are delivered directly to {PORTFOLIO_CONFIG.profile.email}.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            {status.state === 'success' && (
+              <div
+                role="alert"
+                className="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            {status.state === 'error' && (
+              <div
+                role="alert"
+                className="mb-5 flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              action={PORTFOLIO_CONFIG.endpoints.contactFormActionUrl}
+              method="POST"
+              className="space-y-4"
             >
-              <CheckCircle2 size={20} />
-              <span>{submissionState.message}</span>
-            </div>
-          )}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Input
+                  label="Full Name *"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  leftIcon={<User />}
+                  value={formData.name}
+                  onChange={(val) =>
+                    setFormData((prev) => ({ ...prev, name: val }))
+                  }
+                  onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
+                  error={nameError}
+                  success={formData.name.trim().length >= 2}
+                  reserveErrorLine
+                />
 
-          {submissionState.status === 'error' && (
-            <div
-              className="form-feedback error"
-              role="alert"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '14px 18px',
-                borderRadius: '8px',
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                color: '#ef4444',
-                marginBottom: '20px',
-                fontWeight: 500,
-              }}
-            >
-              <AlertCircle size={20} />
-              <span>{submissionState.message}</span>
-            </div>
-          )}
+                <Input
+                  label="Email Address *"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@company.com"
+                  leftIcon={<Mail />}
+                  value={formData.email}
+                  onChange={(val) =>
+                    setFormData((prev) => ({ ...prev, email: val }))
+                  }
+                  onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
+                  error={emailError}
+                  success={emailRegex.test(formData.email.trim())}
+                  reserveErrorLine
+                />
+              </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="contact-form"
-            action={PORTFOLIO_CONFIG.endpoints.contactFormActionUrl}
-            method="POST"
-          >
-            <div className="form-group">
-              <label htmlFor="name">Full Name *</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Gaurav Sapkar"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                disabled={submissionState.status === 'submitting'}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email Address *</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="gauravsapkar75@gmail.com"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                disabled={submissionState.status === 'submitting'}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="phone">Phone Number (Optional)</label>
-              <input
-                type="tel"
-                id="phone"
+              <Input
+                label="Phone Number (Optional)"
                 name="phone"
-                placeholder="+91 9764682109"
+                type="tel"
+                autoComplete="tel"
+                placeholder="+91 98765 43210"
+                leftIcon={<Phone />}
                 value={formData.phone}
-                onChange={handleChange}
-                disabled={submissionState.status === 'submitting'}
+                onChange={(val) =>
+                  setFormData((prev) => ({ ...prev, phone: val }))
+                }
               />
-            </div>
 
-            <div className="form-group">
-              <label htmlFor="description">Message *</label>
-              <textarea
-                id="description"
-                name="description"
-                rows="5"
-                placeholder="How can I help you?"
-                required
-                value={formData.description}
-                onChange={handleChange}
-                disabled={submissionState.status === 'submitting'}
-              />
-            </div>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="contact-description"
+                  className="text-sm font-medium text-foreground"
+                >
+                  Message *
+                </label>
+                <textarea
+                  id="contact-description"
+                  name="description"
+                  rows={4}
+                  placeholder="Tell me about the role, project, or collaboration..."
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      description: e.target.value,
+                    }))
+                  }
+                  onBlur={() =>
+                    setTouched((prev) => ({ ...prev, description: true }))
+                  }
+                  aria-invalid={Boolean(messageError) || undefined}
+                  className={`w-full rounded-xl border bg-background px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-border-strong ${
+                    messageError ? 'border-destructive' : 'border-border'
+                  }`}
+                />
+                {messageError && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {messageError}
+                  </p>
+                )}
+              </div>
 
-            <button
-              type="submit"
-              className="submit-btn"
-              disabled={submissionState.status === 'submitting'}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                opacity: submissionState.status === 'submitting' ? 0.75 : 1,
-              }}
-            >
-              {submissionState.status === 'submitting' ? (
-                <>
-                  <Loader2 size={18} className="animate-spin" />
-                  <span>Sending Message...</span>
-                </>
-              ) : (
-                <>
-                  <Send size={18} />
-                  <span>Send Message</span>
-                </>
-              )}
-            </button>
-          </form>
-        </div>
+              <div className="flex items-center justify-end pt-2">
+                <SendButton
+                  onSend={handleSend}
+                  labels={{
+                    send: 'Send Message',
+                    sending: 'Sending',
+                    sent: 'Message Sent',
+                  }}
+                  className="h-10 px-5"
+                />
+              </div>
+            </form>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );
 }
-
-export default Contact;

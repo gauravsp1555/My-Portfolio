@@ -76,7 +76,6 @@ export type TimelineEvent = {
   tags?: string[];
   githubUrl?: string;
   liveUrl?: string;
-  likes?: string;
   meta?: ReactNode;
 };
 
@@ -227,7 +226,7 @@ function TimelineCard({
             ) : event.media ? (
               <div style={{ width: "100%", height: "100%" }}>{event.media}</div>
             ) : (
-              <div style={{ width: "100%", height: "100%", background: "#1a1333" }} />
+              <div className="h-full w-full bg-muted" />
             )}
 
             <div className="portfolio-card-media-overlay" />
@@ -385,10 +384,9 @@ function YearMark({
       style={{ x, top: fontSize * YEAR_INSET }}
     >
       <span
-        className="block -translate-x-1/2 font-medium leading-none tracking-tighter tabular-nums"
+        className="block -translate-x-1/2 font-medium leading-none tracking-tighter tabular-nums text-foreground/[0.045]"
         style={{
           fontSize,
-          color: "rgba(168, 85, 247, 0.08)",
           userSelect: "none",
         }}
       >
@@ -427,11 +425,12 @@ function GapTicks({
       {Array.from({ length: GAP_TICKS }, (_, i) => (
         <span
           key={i}
-          className="block w-px rounded-full"
+          className={cn(
+            "block w-px rounded-full",
+            i === middle ? "bg-foreground/30" : "bg-foreground/12",
+          )}
           style={{
             height: cardWidth * (i === middle ? TICK_TALL : TICK_SHORT),
-            backgroundColor:
-              i === middle ? "rgba(168, 85, 247, 0.5)" : "rgba(168, 85, 247, 0.2)",
           }}
         />
       ))}
@@ -709,7 +708,7 @@ export function Timeline({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       className={cn(
-        "relative w-full cursor-grab touch-pan-y overscroll-x-contain [clip-path:inset(0)] active:cursor-grabbing",
+        "relative w-full overflow-hidden cursor-grab touch-pan-y overscroll-x-contain [clip-path:inset(0)] active:cursor-grabbing",
         TOUCH_GESTURE_CLASS,
         className,
       )}
@@ -741,9 +740,8 @@ export function Timeline({
       {cables ? (
         <svg
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full"
+          className="pointer-events-none absolute inset-0 size-full stroke-foreground/12"
           fill="none"
-          stroke="rgba(168, 85, 247, 0.22)"
           strokeWidth={1}
           style={{
             maskImage: "linear-gradient(to bottom, transparent, black 8%, black 92%, transparent)",
@@ -765,11 +763,7 @@ export function Timeline({
       {/* Center Axis Playhead Line */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2"
-        style={{
-          backgroundImage:
-            "linear-gradient(to bottom, transparent, rgba(6, 182, 212, 0.6) 8%, rgba(168, 85, 247, 0.8) 50%, rgba(6, 182, 212, 0.6) 92%, transparent)",
-        }}
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-foreground/25 to-transparent"
       />
 
       {/* Ruler Gap Ticks */}

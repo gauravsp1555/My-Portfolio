@@ -12,5 +12,4 @@ export const PORTFOLIO_PROJECT_EVENTS = PROJECTS.map((proj) => ({
   image: proj.image,
   githubUrl: proj.githubUrl,
   liveUrl: proj.liveUrl,
-  likes: proj.likes,
 }));

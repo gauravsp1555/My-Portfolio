@@ -6,12 +6,15 @@
 export const PORTFOLIO_CONFIG = {
   profile: {
     name: 'Gaurav Prakash Sapkar',
-    shortName: 'Gaurav',
-    brand: 'Gaurav.ai',
-    title: 'Full Stack Engineer | Python + React Developer',
-    headline: 'Hi, I am Gaurav',
-    badgeText: 'Welcome to Logic world',
-    bio: 'I am a passionate Computer Engineering student in my final year, specializing in software development, web applications, and data science. I love building responsive user interfaces and robust backends to solve real-world problems.',
+    shortName: 'Gaurav Sapkar',
+    monogram: 'GS',
+    brand: 'Gaurav Sapkar',
+    role: 'Full Stack & Applied AI Engineer',
+    title:
+      'Building production web applications with React, TypeScript, and Next.js alongside FastAPI backends, RAG workflows, and data pipelines.',
+    headline: 'Systems-minded Full Stack & Applied AI Engineer.',
+    availabilityText: 'Open to Software & AI/ML Roles',
+    bio: 'Computer Engineering graduate (B.Tech 2026) focused on shipping full-stack web software, Python microservices, and applied machine learning pipelines. My work spans TypeScript/React interfaces, REST API design in FastAPI and Django, and exploratory analytics across SQL and Python.',
     location: 'Pune, Maharashtra, India',
     email: 'gauravsapkar75@gmail.com',
     phone: '+91 9764682109',
@@ -41,10 +44,9 @@ export const PORTFOLIO_CONFIG = {
   },
 
   navLinks: [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Work' },
     { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
+    { id: 'about', label: 'Stack' },
     { id: 'resume', label: 'Resumes' },
     { id: 'contact', label: 'Contact' },
   ],

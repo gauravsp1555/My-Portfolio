@@ -1,138 +1,177 @@
-import React from 'react';
-import { Briefcase, Clock, MapPin, ExternalLink } from 'lucide-react';
-import RevealCard from '@/components/common/RevealCard';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowUpRight, Briefcase, MapPin, Calendar } from 'lucide-react';
+import { EASE_OUT } from '@/lib/ease';
 import { EXPERIENCES } from '@/data/experience.data';
+import { Card, CardContent } from '@/components/motion/card';
+import { AnimatedBadge } from '@/components/motion/animated-badge';
 
-/**
- * Renders the appropriate logo icon for an experience record.
- */
-const renderCompanyLogo = (exp) => {
+function CompanyMark({ exp }) {
   if (exp.logoType === 'image' && exp.logoImage) {
     return (
       <img
         src={exp.logoImage}
-        alt={`${exp.company} Logo`}
-        className="company-logo-svg"
+        alt={`${exp.company} logo`}
         loading="lazy"
         decoding="async"
-        style={{ objectFit: 'contain', width: '100%', height: '100%', borderRadius: '50%' }}
+        className="h-10 w-10 rounded-lg border border-border object-cover"
       />
     );
   }
 
   if (exp.logoType === 'techtech-svg') {
     return (
-      <svg className="company-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="5" width="90" height="90" rx="20" fill="#3b82f6" fillOpacity="0.1" stroke="#3b82f6" strokeWidth="4" />
-        <path d="M30 35H70M50 35V75" stroke="#3b82f6" strokeWidth="8" strokeLinecap="round" />
-        <path d="M40 45H60M50 45V65" stroke="#60a5fa" strokeWidth="4" strokeLinecap="round" />
-      </svg>
+      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background font-mono text-xs font-semibold text-foreground">
+        TT
+      </div>
     );
   }
 
-  return <span>{exp.company.substring(0, 2)}</span>;
-};
-
-function Experience() {
   return (
-    <section className="experience-section" id="experience" aria-label="Work Experience and Internships">
-      <div className="experience-header-wrapper">
-        <h2 className="experience-section-header">Work Experience</h2>
-        <p className="experience-section-subtitle">
-          My professional journey and internships in software development, AI/ML, and tech support
+    <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background font-mono text-xs font-semibold uppercase text-foreground">
+      {exp.company.slice(0, 2)}
+    </div>
+  );
+}
+
+export default function Experience() {
+  const reduce = useReducedMotion();
+
+  return (
+    <section
+      id="experience"
+      aria-label="Work Experience and Internships"
+      className="scroll-mt-24"
+    >
+      <div className="border-b border-border pb-8">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+          02 / Experience
+        </p>
+        <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
+          Work &amp; Internships
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Hands-on industry internships across application QA &amp; coordination, full-stack engineering, and applied machine learning.
         </p>
       </div>
 
-      <div className="experience-timeline-container">
-        <div className="timeline-line" aria-hidden="true" />
+      <div className="mt-8 space-y-5">
+        {EXPERIENCES.map((exp, index) => {
+          const isCurrent = exp.type.toLowerCase().includes('present');
 
-        {EXPERIENCES.map((exp) => (
-          <div className="timeline-item" key={exp.id}>
-            {/* Timeline node marker */}
-            <div className="timeline-node" aria-hidden="true">
-              <div className="node-glow" />
-              <Briefcase className="exp-icon" size={24} />
-            </div>
-
-            {/* Timeline content card wrapped in RevealCard */}
-            <RevealCard>
-              <div className="experience-card">
-                <div className="card-top-accent" aria-hidden="true" />
-
-                {/* Company Logo and Header Info */}
-                <div className="exp-card-header">
-                  <div className="exp-header-left">
-                    <div className={`exp-company-logo-wrapper ${!exp.logoImage && exp.logoType !== 'techtech-svg' ? 'no-logo' : ''}`}>
-                      {renderCompanyLogo(exp)}
-                    </div>
-
-                    <div className="exp-title-group">
-                      <h3 className="exp-role">
-                        <span className="meta-emoji" role="img" aria-label="developer">👨‍💻</span> {exp.role}
-                      </h3>
-                      <h4 className="exp-company">
+          return (
+            <motion.div
+              key={exp.id}
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.38, delay: Math.min(index * 0.06, 0.18), ease: EASE_OUT }}
+            >
+            <Card
+              variant="outlined"
+              className="bg-card/65 transition-colors hover:border-border-strong"
+            >
+              <CardContent className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr] lg:gap-10">
+                {/* Left Metadata Column */}
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-3">
+                    <CompanyMark exp={exp} />
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-base font-semibold text-foreground">
+                        {exp.company}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
                         {exp.companyFull}
-                        <span className="exp-type-badge">{exp.type}</span>
-                      </h4>
+                      </p>
                     </div>
                   </div>
 
-                  <div className="exp-meta-group">
-                    <div className="exp-meta-item">
-                      <Clock size={15} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
-                      <span>{exp.duration} <span className="duration-pill">{exp.durationDetail}</span></span>
-                    </div>
-                    <div className="exp-meta-item">
-                      <MapPin size={15} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="exp-card-body">
-                  {exp.description && <p className="exp-desc">{exp.description}</p>}
-
-                  {exp.descriptionList && (
-                    <ul className="exp-desc-list">
-                      {exp.descriptionList.map((bullet, bIdx) => (
-                        <li key={bIdx}>{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Skills Tags */}
-                  {exp.skills && (
-                    <div className="exp-skills-tags">
-                      {exp.skills.map((skill) => (
-                        <span className="exp-skill-tag" key={skill}>{skill}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Clickable Company Website Link */}
-                {exp.link && (
-                  <div className="exp-card-footer">
-                    <a
-                      href={exp.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="exp-company-link"
-                      aria-label={`Visit ${exp.company} website`}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <AnimatedBadge
+                      status={isCurrent ? 'success' : 'neutral'}
+                      size="sm"
+                      pulse={isCurrent}
                     >
-                      <span>Visit Company Website</span>
-                      <ExternalLink size={14} className="link-arrow-svg" />
-                    </a>
+                      {exp.type}
+                    </AnimatedBadge>
                   </div>
-                )}
-              </div>
-            </RevealCard>
-          </div>
-        ))}
+
+                  <div className="space-y-1.5 font-mono text-xs text-muted-foreground">
+                    <p className="flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {exp.duration} ({exp.durationDetail})
+                      </span>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{exp.location}</span>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right Details Column */}
+                <div className="flex flex-col justify-between gap-4 border-t border-border pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                  <div>
+                    <h3 className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-foreground">
+                      <Briefcase
+                        className="h-4 w-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span>{exp.role}</span>
+                    </h3>
+
+                    {exp.description && (
+                      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                        {exp.description}
+                      </p>
+                    )}
+
+                    {exp.descriptionList && (
+                      <ul className="mt-3 space-y-2">
+                        {exp.descriptionList.map((bullet, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground/90"
+                          >
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/45" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.skills?.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+
+                    {exp.link && (
+                      <a
+                        href={exp.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-foreground transition-opacity hover:opacity-75"
+                      >
+                        <span>Company Website</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );
 }
-
-export default Experience;

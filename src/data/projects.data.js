@@ -1,12 +1,37 @@
+import punePgImg from '@/assets/pune-pg-connect.jpg';
 import dashboardImg from '@/assets/dashboard.jpg';
-import resumeImg from '@/assets/resume.png';
-import newsImg from '@/assets/news.png';
-import todoImg from '@/assets/todo.png';
+import resumeImg from '@/assets/resume.jpg';
+import newsImg from '@/assets/news.jpg';
+import todoImg from '@/assets/todo.jpg';
 import titanicImg from '@/assets/titanic.jpg';
 import sqlImg from '@/assets/sql.jpg';
 import pandasImg from '@/assets/pandas.jpg';
 
 export const PROJECTS = [
+  {
+    id: 'pune-pg-connect',
+    title: 'Pune PG Connect',
+    date: 'Dec 10, 2026',
+    category: 'web',
+    categoryLabel: 'Flagship · Smart Hostel OS',
+    featured: true,
+    description:
+      'Smart PG & Hostel Operations Platform built for Pune operators to map buildings, floors, and beds visually, automate WhatsApp & UPI rent collection, verify tenant Aadhaar KYC, and isolate staff permissions.',
+    highlights: [
+      'Interactive Building & Bed Blueprint across locations, floors, rooms & beds',
+      'Automated WhatsApp & UPI rent reminders with real-time payment tracking',
+      'Aadhaar KYC, police verification compliance & real-time financial P&L ledger',
+    ],
+    futureScope: [
+      'Expanded multi-location Pune PG discovery & public room availability views',
+      'Structured digital checkout, automated deposit refunds & staff analytics',
+      'End-to-end automated onboarding across Pune student and IT hubs',
+    ],
+    image: punePgImg,
+    githubUrl: null,
+    liveUrl: 'https://pg-management-lac.vercel.app/',
+    tags: ['Full Stack', 'Smart Hostel OS', 'UPI & WhatsApp Billing', 'KYC & Blueprints'],
+  },
   {
     id: 'product-admin-dashboard',
     title: 'Product Admin Dashboard',
@@ -23,7 +48,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/frontend-assignment-dashboard',
     liveUrl: 'https://frontend-assignment-dashboard-six.vercel.app',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Axios', 'REST API'],
-    likes: '2,480'
   },
   {
     id: 'ai-resume-analyzer',
@@ -41,7 +65,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/AI_RESUME_ANALYZER-',
     liveUrl: 'https://github.com/gauravsp1555/AI_RESUME_ANALYZER-',
     tags: ['Gemini AI', 'Python', 'FastAPI', 'NLP', 'Streamlit'],
-    likes: '5,820'
   },
   {
     id: 'ai-news-anchor',
@@ -59,7 +82,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/AI_New_Anchor',
     liveUrl: 'https://github.com/gauravsp1555/AI_New_Anchor',
     tags: ['Python', 'TTS', 'Video Synthesis', 'Hugging Face', 'LLM'],
-    likes: '4,310'
   },
   {
     id: 'react-todo-app',
@@ -77,7 +99,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/React-Todo-App',
     liveUrl: 'https://github.com/gauravsp1555/React-Todo-App',
     tags: ['React 19', 'TypeScript', 'Hooks', 'CSS Modules'],
-    likes: '3,150'
   },
   {
     id: 'titanic-ml-classification',
@@ -95,7 +116,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/titanic-classification-random-forest',
     liveUrl: 'https://github.com/gauravsp1555/titanic-classification-random-forest',
     tags: ['Scikit-Learn', 'Python', 'Random Forest', 'EDA', 'ROC-AUC'],
-    likes: '6,490'
   },
   {
     id: 'sql-database-management',
@@ -113,7 +133,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/SQL-',
     liveUrl: 'https://github.com/gauravsp1555/SQL-',
     tags: ['SQL', 'MySQL', 'Relational DB', 'Analytics', 'Indexing'],
-    likes: '8,240'
   },
   {
     id: 'pandas-data-analytics',
@@ -131,7 +150,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/Pandas_Notes-by_gaurav-',
     liveUrl: 'https://github.com/gauravsp1555/Pandas_Notes-by_gaurav-',
     tags: ['Pandas', 'Python', 'Data Science', 'EDA', 'Cleaning'],
-    likes: '11,820'
   },
   {
     id: 'numpy-numerical-computing',
@@ -149,7 +167,6 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/NUMPY',
     liveUrl: 'https://github.com/gauravsp1555/NUMPY',
     tags: ['NumPy', 'Python', 'Vectorization', 'Arrays', 'Math'],
-    likes: '9,750'
   },
   {
     id: 'matplotlib-data-viz',
@@ -167,24 +184,22 @@ export const PROJECTS = [
     githubUrl: 'https://github.com/gauravsp1555/Matplotlib',
     liveUrl: 'https://github.com/gauravsp1555/Matplotlib',
     tags: ['Matplotlib', 'Seaborn', 'Python', 'Charts', 'Data Viz'],
-    likes: '14,320'
   },
   {
     id: 'my-portfolio-3d',
-    title: 'Modern 3D Interactive Portfolio',
+    title: 'Engineering Portfolio Architecture',
     date: 'Aug 5, 2026',
     category: 'web',
-    categoryLabel: 'Web & WebGL',
-    description: 'Personal portfolio web application powered by Three.js WebGL particle stars, dark/light theme switching, and an interactive horizontal spring-physics motion timeline.',
+    categoryLabel: 'Web & Systems',
+    description: 'Personal engineering portfolio built with React 19, Tailwind CSS v4, Motion, and modular @beui interactive primitives including a command palette, View-Transition theme toggle, and spring timeline.',
     highlights: [
-      'Three.js WebGL procedural galaxy particles',
-      'Interactive spring motion horizontal timeline',
-      'Dynamic Dark & Light mode theme system'
+      'Modular @beui motion primitives & ⌘K command palette',
+      'SHA-256 gated role-specific ATS Resume Hub',
+      'Tailwind CSS v4 semantic light & dark theme system'
     ],
     image: dashboardImg,
     githubUrl: 'https://github.com/gauravsp1555/My-Portfolio',
     liveUrl: 'https://gauravsp1555.github.io/',
-    tags: ['React 19', 'Three.js', 'Motion', 'WebGL', 'Vite'],
-    likes: '27,130'
+    tags: ['React 19', 'Tailwind v4', 'Motion', 'beUI', 'Vite'],
   }
 ];
