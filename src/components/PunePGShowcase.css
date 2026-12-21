@@ -1,0 +1,783 @@
+/* Pune PG Connect — Flagship Interactive Mobile App Showcase */
+
+.ppg-wrap {
+  margin-bottom: 24px;
+}
+
+.ppg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+  box-shadow: var(--shadow-frame);
+}
+
+/* Left editorial column */
+.ppg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ppg-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.ppg-flagship-tag {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.ppg-year {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ppg-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 56ch;
+}
+
+.ppg-flow-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ppg-flow-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ppg-flow-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 360px;
+}
+
+.ppg-flow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.ppg-flow-pill:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.ppg-flow-pill.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.ppg-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ppg-arch-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ppg-arch-icon {
+  color: var(--accent);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.ppg-arch-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.ppg-arch-detail {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.ppg-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ppg-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.ppg-reset-btn:hover {
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.ppg-demo-note {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Right column — Mobile Phone Frame using real Pune PG Connect palette */
+.ppg-phone-col {
+  display: flex;
+  justify-content: center;
+}
+
+.ppg-phone {
+  /* Authentic Pune PG Connect Brand Tokens (pgTheme.ts) */
+  width: 100%;
+  max-width: 344px;
+  border-radius: 30px;
+  padding: 10px;
+  background: var(--p-frame);
+  border: 1px solid var(--p-frame-border);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--p-text);
+  transition: background-color var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out);
+}
+
+.ppg-phone.ppg-dark {
+  --p-frame: #0A1016;
+  --p-frame-border: rgba(255, 255, 255, 0.14);
+  --p-bg: #101820;
+  --p-card: #1A2633;
+  --p-border: #243344;
+  --p-text: #FFFFFF;
+  --p-muted: #94A3B8;
+  --p-accent: #F2AA4C;
+  --p-accent-ink: #101820;
+  --p-accent-soft: rgba(242, 170, 76, 0.18);
+  --p-free-bg: rgba(16, 185, 129, 0.14);
+  --p-free-border: rgba(16, 185, 129, 0.42);
+  --p-free-text: #34D399;
+  --p-book-bg: rgba(239, 68, 68, 0.14);
+  --p-book-border: rgba(239, 68, 68, 0.42);
+  --p-book-text: #F87171;
+  --p-input: #14202C;
+}
+
+.ppg-phone.ppg-light {
+  --p-frame: #1E293B;
+  --p-frame-border: rgba(17, 22, 24, 0.2);
+  --p-bg: #F8F9FA;
+  --p-card: #FFFFFF;
+  --p-border: #E2E8F0;
+  --p-text: #101820;
+  --p-muted: #5A6572;
+  --p-accent: #F2AA4C;
+  --p-accent-ink: #101820;
+  --p-accent-soft: rgba(242, 170, 76, 0.2);
+  --p-free-bg: #ECFDF5;
+  --p-free-border: #10B981;
+  --p-free-text: #065F46;
+  --p-book-bg: #FEF2F2;
+  --p-book-border: #EF4444;
+  --p-book-text: #991B1B;
+  --p-input: #FFFFFF;
+}
+
+.ppg-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--p-text);
+  background: var(--p-card);
+  border-radius: 22px 22px 0 0;
+}
+
+.ppg-notch {
+  width: 68px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--p-frame);
+}
+
+.ppg-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 10px;
+  background: var(--p-card);
+  border-bottom: 1px solid var(--p-border);
+}
+
+.ppg-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.ppg-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--p-accent);
+}
+
+.ppg-app-sub {
+  font-size: 0.68rem;
+  color: var(--p-muted);
+  margin-top: 1px;
+}
+
+.ppg-theme-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--p-border);
+  background: var(--p-bg);
+  color: var(--p-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ppg-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--p-bg);
+  border-bottom: 1px solid var(--p-border);
+}
+
+.ppg-kpi {
+  background: var(--p-card);
+  border: 1px solid var(--p-border);
+  border-radius: 9px;
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.ppg-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--p-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-val-free {
+  color: var(--p-free-text);
+}
+
+.ppg-val-amber {
+  color: #D97706;
+}
+
+.ppg-dark .ppg-val-amber {
+  color: var(--p-accent);
+}
+
+.ppg-kpi-lbl {
+  font-size: 0.64rem;
+  color: var(--p-muted);
+}
+
+.ppg-screen {
+  background: var(--p-bg);
+  padding: 12px;
+  min-height: 292px;
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ppg-screen-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ppg-search-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--p-input);
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--p-muted);
+}
+
+.ppg-search-row input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--p-text);
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.ppg-search-row input::placeholder {
+  color: var(--p-muted);
+}
+
+.ppg-chip-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ppg-chip {
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--p-border);
+  background: var(--p-card);
+  color: var(--p-muted);
+  cursor: pointer;
+}
+
+.ppg-chip.active {
+  background: var(--p-accent-soft);
+  border-color: var(--p-accent);
+  color: var(--p-text);
+  font-weight: 600;
+}
+
+.ppg-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ppg-bed-tile {
+  text-align: left;
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.ppg-bed-tile:active {
+  transform: scale(0.98);
+}
+
+.ppg-bed-tile.free {
+  background: var(--p-free-bg);
+  border-color: var(--p-free-border);
+}
+
+.ppg-bed-tile.booked {
+  background: var(--p-book-bg);
+  border-color: var(--p-book-border);
+}
+
+.ppg-bed-tile.selected {
+  box-shadow: 0 0 0 2px var(--p-accent);
+}
+
+.ppg-bed-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ppg-bed-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.ppg-bed-status {
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.ppg-bed-tile.free .ppg-bed-status {
+  color: var(--p-free-text);
+}
+
+.ppg-bed-tile.booked .ppg-bed-status {
+  color: var(--p-book-text);
+}
+
+.ppg-bed-tenant {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--p-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ppg-bed-meta {
+  font-size: 0.64rem;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-detail-sheet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: var(--p-card);
+  border: 1px solid var(--p-accent);
+}
+
+.ppg-detail-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.ppg-detail-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--p-muted);
+}
+
+.ppg-detail-btns {
+  display: flex;
+  gap: 5px;
+}
+
+.ppg-mini-btn {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--p-border);
+  background: var(--p-bg);
+  color: var(--p-text);
+  cursor: pointer;
+}
+
+.ppg-mini-btn.accent {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+/* Rent screen */
+.ppg-rent-summary {
+  background: var(--p-card);
+  border: 1px solid var(--p-border);
+  border-radius: 9px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ppg-rent-summary > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.ppg-rent-sum-lbl {
+  font-size: 0.7rem;
+  color: var(--p-muted);
+}
+
+.ppg-rent-sum-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--p-free-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-rent-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--p-border);
+  overflow: hidden;
+}
+
+.ppg-rent-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--p-accent);
+  transition: width 260ms var(--ease-out);
+}
+
+.ppg-rent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ppg-rent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--p-card);
+  border: 1px solid var(--p-border);
+}
+
+.ppg-rent-name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--p-text);
+}
+
+.ppg-rent-meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-collect-btn {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: none;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ppg-paid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--p-free-text);
+  background: var(--p-free-bg);
+  border: 1px solid var(--p-free-border);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Check-in & Checkout Forms */
+.ppg-form {
+  gap: 10px;
+}
+
+.ppg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--p-muted);
+}
+
+.ppg-field input,
+.ppg-field select {
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--p-border);
+  background: var(--p-input);
+  color: var(--p-text);
+  font-size: 0.78rem;
+  font-family: var(--font-sans);
+}
+
+.ppg-ledger-box {
+  background: var(--p-card);
+  border: 1px solid var(--p-border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ppg-ledger-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--p-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppg-ledger-line.total {
+  padding-top: 6px;
+  border-top: 1px solid var(--p-border);
+  color: var(--p-text);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.ppg-neg {
+  color: var(--p-book-text);
+}
+
+.ppg-primary-action {
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: var(--p-accent);
+  color: var(--p-accent-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.ppg-empty {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--p-muted);
+}
+
+/* Toast inside phone */
+.ppg-toast-slot {
+  min-height: 24px;
+  background: var(--p-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px 6px;
+}
+
+.ppg-toast {
+  font-size: 0.66rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--p-accent-soft);
+  color: var(--p-text);
+  border: 1px solid var(--p-accent);
+  text-align: center;
+}
+
+/* Bottom Navigation */
+.ppg-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--p-card);
+  border-top: 1px solid var(--p-border);
+  padding: 6px 6px 8px;
+  border-radius: 0 0 22px 22px;
+}
+
+.ppg-nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--p-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.63rem;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.ppg-nav-btn.active {
+  color: var(--p-accent);
+  font-weight: 600;
+}
+
+.ppg-light .ppg-nav-btn.active {
+  color: #B45309;
+}
+
+@media (max-width: 960px) {
+  .ppg-card {
+    grid-template-columns: 1fr;
+    padding: 28px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ppg-card {
+    padding: 20px 16px;
+  }
+
+  .ppg-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}

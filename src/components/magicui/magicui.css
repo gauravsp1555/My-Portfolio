@@ -1,0 +1,201 @@
+/* Magic UI-inspired components tuned to the drafting-paper & slate design system */
+
+/* 1. Marquee — smooth horizontal tech rail with pause on hover/focus */
+.mui-marquee {
+  --marquee-duration: 34s;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.mui-marquee-track {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 32px;
+  padding-right: 32px;
+  animation: mui-marquee-scroll var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+.mui-marquee:hover .mui-marquee-track,
+.mui-marquee:focus-within .mui-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes mui-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.mui-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.mui-marquee-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* 2. BorderBeam — single crisp traveling cobalt hairline highlight */
+.mui-border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  overflow: hidden;
+}
+
+.mui-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 295deg,
+    var(--accent) 338deg,
+    transparent 360deg
+  );
+  opacity: 0.8;
+  animation: mui-beam-spin 8s linear infinite;
+  will-change: transform;
+}
+
+:root.dark .mui-border-beam::before {
+  opacity: 0.85;
+}
+
+@keyframes mui-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 3. MagicCard — quiet radial cursor spotlight (fine pointers) */
+.mui-magic-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.mui-magic-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    var(--accent-soft),
+    transparent 65%
+  );
+  transition: opacity var(--dur-med) var(--ease-out);
+  z-index: 1;
+}
+
+.mui-magic-card > :not(.mui-border-beam) {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mui-magic-card:hover::after {
+    opacity: 0.85;
+  }
+}
+
+/* 4. AnimatedDotGrid — architectural background pulse on subtle SVG pattern */
+.mui-dot-grid {
+  position: absolute;
+  inset: -28px -20px 16px 28px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 75% 75% at 55% 45%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 55% 45%, #000 18%, transparent 82%);
+}
+
+.mui-dot-grid svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .mui-dot-grid {
+    inset: -16px 24px 16px -16px;
+  }
+}
+
+/* 5. Scroll progress hairline inside NavBar */
+.nav-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Respect reduced motion for all Magic UI animations */
+@media (prefers-reduced-motion: reduce) {
+  .mui-marquee-track,
+  .mui-border-beam::before {
+    animation: none !important;
+  }
+
+  .mui-border-beam {
+    display: none;
+  }
+
+  .mui-magic-card::after {
+    display: none;
+  }
+}

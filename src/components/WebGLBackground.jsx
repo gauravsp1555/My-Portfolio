@@ -1,15 +1,15 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 const WebGLBackground = () => {
   const containerRef = useRef(null);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  );
 
   // 1. Theme Detection
   useEffect(() => {
     if (typeof document === 'undefined') return;
-
-    setIsDark(document.documentElement.classList.contains('dark'));
 
     const observer = new MutationObserver(() => {
       setIsDark(document.documentElement.classList.contains('dark'));

@@ -1,233 +1,167 @@
-import React, { useEffect, useRef, useState } from "react";
-import qspiderImg from "../assets/qspider.jpg";
+import { useRef } from "react";
+import { MapPin, ExternalLink } from "lucide-react";
 import sureTrustImg from "../assets/sure.jpg";
+import tekPyramidsImg from "../assets/tekpyramids.png";
+import { gsap, useGSAP } from "../lib/gsap";
+import SplitHeading from "./motion/SplitHeading";
+import ScrambleMeta from "./motion/ScrambleMeta";
 
-// Scroll reveal wrapper component
-function RevealCard({ children }) {
-  const cardRef = useRef(null);
-  const [isIntersecting, setIsIntersecting] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsIntersecting(true);
-          observer.unobserve(entry.target); // Only trigger once
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`reveal-card ${isIntersecting ? "reveal-visible" : "reveal-hidden"}`}
-    >
-      {children}
-    </div>
-  );
-}
+const EXPERIENCES = [
+  {
+    company: "Tech Tech",
+    role: "Application Intern",
+    date: "Jun 2025 – Dec 2026",
+    location: "India · On-site",
+    link: "https://www.techtech.in/",
+    monogram: "TT",
+    bullets: [
+      "Assist in developing responsive web applications using React JS.",
+      "Support mobile app development using React Native.",
+      "Work closely with the development team to implement UI/UX designs.",
+      "Write clean, efficient, and reusable code.",
+      "Debug and troubleshoot application issues.",
+      "Participate in code reviews and team meetings.",
+      "Stay updated with the latest industry trends and technologies.",
+    ],
+    skills: ["React JS", "React Native", "UI/UX", "Responsive Design", "Debugging", "Code Review"],
+  },
+  {
+    company: "Tek Pyramids Inc",
+    companyDetail: "Full-time",
+    role: "Junior Frontend Developer Trainee",
+    date: "Feb 2026 – Jul 2026 · 6 mos",
+    location: "Pune District, Maharashtra, India · On-site",
+    logo: tekPyramidsImg,
+    logoAlt: "Tek Pyramids Inc logo",
+    description:
+      "Full-time Junior Frontend Developer Trainee role focused on web application development in Pune.",
+    skills: ["Web Application Development", "Frontend Development", "React JS", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    company: "SURE Trust",
+    role: "Artificial Intelligence & Machine Learning Intern",
+    date: "Nov 2025 – Apr 2026",
+    location: "India · Remote",
+    link: "https://www.suretrustforruralyouth.com/",
+    logo: sureTrustImg,
+    logoAlt: "SURE Trust logo",
+    description:
+      "Worked on Python programming, exploratory data analysis, machine learning workflows, and structured project tracking.",
+    skills: ["Python", "Machine learning", "EDA", "NumPy", "Pandas", "Scikit-learn"],
+  },
+  {
+    company: "NIK Enterprises Limited",
+    role: "Junior Frontend Developer",
+    date: "Aug 2022 – Oct 2022",
+    location: "Jalgaon, Maharashtra · On-site",
+    monogram: "NE",
+    description:
+      "Built a Result Management System using HTML, CSS, JavaScript, PHP, and MySQL.",
+    skills: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+  },
+];
 
 function Experience() {
-  // SVG Logos Custom Designed directly in code
-  const qSpidersLogo = (
-    <img src={qspiderImg} alt="QSpiders Logo" className="company-logo-svg" style={{ objectFit: 'contain', width: '100%', height: '100%', borderRadius: '50%' }} />
-  );
+  const sectionRef = useRef(null);
 
-  const techTechLogo = (
-    <svg className="company-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="5" y="5" width="90" height="90" rx="20" fill="#3b82f6" fillOpacity="0.1" stroke="#3b82f6" strokeWidth="4" />
-      <path d="M30 35H70M50 35V75" stroke="#3b82f6" strokeWidth="8" strokeLinecap="round" />
-      <path d="M40 45H60M50 45V65" stroke="#60a5fa" strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  );
-
-  const sureTrustLogo = (
-    <img src={sureTrustImg} alt="SURE Trust Logo" className="company-logo-svg" style={{ objectFit: 'contain', width: '100%', height: '100%', borderRadius: '50%' }} />
-  );
-
-  const experiences = [
-    {
-      company: "Tech Tech",
-      companyFull: "Tech Tech",
-      type: "Present Internship",
-      duration: "June 2025 – Present",
-      durationDetail: "Active",
-      location: "India · On-site",
-      link: "https://www.techtech.in/",
-      logo: techTechLogo,
-      isNested: false,
-      role: "Application Intern",
-      descriptionList: [
-        "Assist in testing and monitoring software applications to ensure smooth performance.",
-        "Provide basic technical support to users and help resolve application-related issues.",
-        "Document bugs, errors, and system issues, and report them to the development team.",
-        "Support application installation, configuration, and maintenance activities."
-      ],
-      skills: ["Software Testing", "Technical Support", "Bug Tracking", "App Configuration", "Maintenance"]
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".ledger-row", {
+          y: 14,
+          opacity: 0,
+          duration: 0.42,
+          stagger: 0.055,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: ".ledger-list",
+            start: "top 92%",
+            once: true,
+          },
+        });
+      });
     },
-    {
-      company: "QSpiders",
-      companyFull: "QSpiders - Software Testing Training Institute",
-      type: "Completed Internship",
-      duration: "Feb 2026 – Jun 2026",
-      durationDetail: "5 mos",
-      location: "Pune Magarpatta IT Park · On-site",
-      link: "https://www.qspiders.com/",
-      logo: qSpidersLogo,
-      isNested: false,
-      role: "Full Stack Developer With Data Analytics",
-      description: "Full stack development with React frontend, backend microservices, and data analytics workflows.",
-      skills: ["React.js", "Python", "Data Science", "SQL", "Software Testing", "REST APIs"]
-    },
-    {
-      company: "SURE Trust",
-      companyFull: "SURE Trust",
-      type: "Completed Internship",
-      duration: "Nov 2025 – Apr 2026",
-      durationDetail: "6 mos",
-      location: "India · Remote",
-      link: "https://www.suretrustforruralyouth.com/",
-      logo: sureTrustLogo,
-      isNested: false,
-      role: "Airtificial Intelligence & Machine Learning",
-      description: "Python programming, EDA, ML workflows, project management tasks.",
-      skills: ["Python", "Machine Learning", "Data Analysis", "NumPy", "Pandas", "Scikit-Learn"]
-    },
-    {
-      company: "NIK Enterprises Limited",
-      companyFull: "NIK Enterprises Limited",
-      type: "Completed Internship",
-      duration: "Aug 2022 – Oct 2022",
-      durationDetail: "3 mos",
-      location: "Jalgaon, Maharashtra, India · On-site",
-      link: null,
-      logo: null,
-      isNested: false,
-      role: "Junior Frontend Developer",
-      description: "Developed Result Management System using MySQL, HTML, CSS, JS, PHP.",
-      skills: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "UI/UX Design"]
-    }
-  ];
-
-  // SVG briefcase fallback icon
-  const briefcaseIcon = (
-    <svg className="exp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-    </svg>
+    { scope: sectionRef }
   );
 
   return (
-    <section className="experience-section" id="experience">
-      <div className="experience-header-wrapper">
-        <h2 className="experience-section-header">Work Experience</h2>
-        <p className="experience-section-subtitle">
-          My professional journey and internships in software development, AI/ML, and tech support
-        </p>
+    <section ref={sectionRef} className="section-block" id="experience" aria-labelledby="experience-heading">
+      <div className="section-heading-row">
+        <div>
+          <SplitHeading id="experience-heading" className="section-title">
+            Experience
+          </SplitHeading>
+          <p className="section-subtitle">
+            Internships spanning application engineering, full-stack development, AI/ML, and frontend delivery.
+          </p>
+        </div>
+        <ScrambleMeta text="2022 – 2026" className="section-meta" />
       </div>
 
-      <div className="experience-timeline-container">
-        <div className="timeline-line"></div>
-
-        {experiences.map((exp, idx) => (
-          <div className="timeline-item" key={idx}>
-            {/* Timeline node marker */}
-            <div className="timeline-node">
-              <div className="node-glow"></div>
-              {briefcaseIcon}
+      <div className="ledger-list">
+        {EXPERIENCES.map((exp) => (
+          <article className="ledger-row" key={`${exp.company}-${exp.date}`}>
+            <div className="ledger-date-col">
+              <span className="ledger-date">{exp.date}</span>
+              <span className="ledger-location">
+                <MapPin size={14} strokeWidth={1.75} aria-hidden="true" />
+                <span>{exp.location}</span>
+              </span>
+              {exp.status && <span className="ledger-status">{exp.status}</span>}
             </div>
 
-            {/* Timeline content card wrapped in Scroll Reveal */}
-            <RevealCard>
-              <div className="experience-card">
-                <div className="card-top-accent"></div>
-
-                {/* Company Logo and Header Info */}
-                <div className="exp-card-header">
-                  <div className="exp-header-left">
+            <div className="ledger-body-col">
+              <div className="ledger-header">
+                <div className="ledger-title-group">
+                  <div className="company-mark" aria-hidden={!exp.logo}>
                     {exp.logo ? (
-                      <div className="exp-company-logo-wrapper">
-                        {exp.logo}
-                      </div>
+                      <img src={exp.logo} alt={exp.logoAlt} width="44" height="44" loading="lazy" />
                     ) : (
-                      <div className="exp-company-logo-wrapper no-logo">
-                        <span>{exp.company.substring(0, 2)}</span>
-                      </div>
+                      exp.monogram
                     )}
-
-                    <div className="exp-title-group">
-                      <h3 className="exp-role">
-                        <span className="meta-emoji">👨‍💻</span> {exp.role}
-                      </h3>
-                      <h4 className="exp-company">
-                        {exp.companyFull}
-                        <span className="exp-type-badge">{exp.type}</span>
-                      </h4>
-                    </div>
                   </div>
-
-                  <div className="exp-meta-group">
-                    <div className="exp-meta-item">
-                      <span className="meta-emoji">⏳</span>
-                      <span>{exp.duration} <span className="duration-pill">{exp.durationDetail}</span></span>
-                    </div>
-                    <div className="exp-meta-item">
-                      <span className="meta-emoji">📍</span>
-                      <span>{exp.location}</span>
+                  <div>
+                    <h3 className="ledger-role">{exp.role}</h3>
+                    <div className="ledger-company">
+                      {exp.link ? (
+                        <a href={exp.link} target="_blank" rel="noopener noreferrer">
+                          {exp.company}
+                          <ExternalLink
+                            size={12}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                            style={{ marginLeft: 5, verticalAlign: "-1px" }}
+                          />
+                        </a>
+                      ) : (
+                        exp.company
+                      )}
+                      {exp.companyDetail ? ` · ${exp.companyDetail}` : ""}
                     </div>
                   </div>
                 </div>
-
-                {/* Card Body */}
-                <div className="exp-card-body">
-                  {exp.description && <p className="exp-desc">{exp.description}</p>}
-
-                  {exp.descriptionList && (
-                    <ul className="exp-desc-list">
-                      {exp.descriptionList.map((bullet, bIdx) => (
-                        <li key={bIdx}>{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Skills Tags */}
-                  {exp.skills && (
-                    <div className="exp-skills-tags">
-                      {exp.skills.map((skill, kIdx) => (
-                        <span className="exp-skill-tag" key={kIdx}>{skill}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Clickable Company Website Link */}
-                {exp.link && (
-                  <div className="exp-card-footer">
-                    <a
-                      href={exp.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="exp-company-link"
-                    >
-                      Visit Company Website
-                      <svg className="link-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="7" y1="17" x2="17" y2="7"></line>
-                        <polyline points="7 7 17 7 17 17"></polyline>
-                      </svg>
-                    </a>
-                  </div>
-                )}
               </div>
-            </RevealCard>
-          </div>
+
+              {exp.description && <p className="ledger-desc">{exp.description}</p>}
+
+              {exp.bullets && (
+                <ul className="ledger-bullets">
+                  {exp.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="ledger-tags">
+                {exp.skills.map((skill) => (
+                  <span className="ledger-tag" key={skill}>
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </section>
